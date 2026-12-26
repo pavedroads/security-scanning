@@ -96,3 +96,14 @@ Every run is public. It SHALL say only at what Porthos looked, and when. What ca
 #### Scenario: A stranger reads the run
 - **WHEN** a stranger reads everything in this morning's run
 - **THEN** they see which apps it looked at, and not which one is weak
+
+### Requirement: The README opens with the way of one look
+The README SHALL open with a drawing that shows who starts a look, which job opens files, which job signs, what comes out and who reads it. It SHALL name every job of `look.yml`, and nothing that Porthos found.
+
+#### Scenario: A fifth job
+- **WHEN** somebody adds a job to `look.yml`, and leaves the drawing as it was
+- **THEN** the check of the pull request fails, and names the job
+
+#### Scenario: Somebody new
+- **WHEN** somebody who has never seen Porthos looks at the drawing for a minute
+- **THEN** they can say which job may sign, and that it never opens an image

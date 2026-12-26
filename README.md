@@ -6,12 +6,18 @@ Porthos, our scanner, fetches one image, checks who built it, opens it in a cont
 
 It is for Security, who own it, and for every team that puts something live: without "ready" nothing reaches production.
 
+![Pave starts a run at GitHub for one image, or every day for all. One job opens each image in a container without a network, looks for flaws and keys, and can't sign. Another job opens no image, checks the locked answer against the rules of Security, writes down the findings and signs.](docs/drawings/one-look.png)
+
+*Its source is [one-look.drawio](docs/drawings/one-look.drawio), and [this is how to change it](https://pavedroads.github.io/company-handbook/do/change-a-drawing/).*
+
 ## How one look goes
 
 | Job | What it does | What it may do |
 |---|---|---|
+| `plan` | makes the list of images: the one that Pave asked for, or every day all of them | read this repository |
 | `look` | checks the proofs first, then opens the image, and hands over a short answer | read this repository. No right to write, no way to sign |
-| `say` | checks the form of that answer, writes the findings in the private repository `security-scanning-results`, signs "ready" | write findings and sign. No program of anybody else runs here |
+| `code` | looks for keys and passwords in all our public repositories, with their whole history. Only in the daily round | the same as `look` |
+| `say` | checks the form of each answer, writes the findings in the private repository `security-scanning-results`, signs "ready" | write findings and sign. No program of anybody else runs here |
 
 Pave starts [`look.yml`](.github/workflows/look.yml) with `{app, image}`. Everybody can read the run, so it looks the same whatever comes out: same steps, same lines, same length of time. The short answer is locked with a key that `say` makes for this one run. The run does not say about which image Pave asked.
 
@@ -24,7 +30,7 @@ Every day at 05:00 Pave starts it with nothing, and then Porthos looks at everyt
 More than half of the images that we run were made by others, such as Keycloak and Cilium. The daily round finds them in the package of the clusters ([`platform-clusters`](https://github.com/pavedroads/platform-clusters)), wherever a file there names an image by its digest. It looks at each one for known flaws, and for nothing else.
 
 - **One entry for each image,** in `security-scanning-results`, and never one for each flaw. It says which version runs, how many serious flaws have a mend, whether attackers use one, which versions the packages inside need at least, and what to do.
-- **It belongs to Platform,** who take the maker's next version. It has no last day. Platform can't read `security-scanning-results`, and Pave does not show them these entries yet. Until it does, Security passes them on.
+- **It belongs to Platform,** who take the maker's next version. It has no last day. Platform can't read `security-scanning-results`, so Pave tells them in one line of their morning list how many need a newer version. What to do for each one, Security passes on.
 - **It stops nothing.** There is no "ready" for such an image, and no release waits for it.
 - **It closes by itself,** when the image is mended or gone. When no flaw in it has a mend, there is no entry.
 - **An image that nobody could fetch or read is told too,** in one entry for all of them. It never counts as fine.

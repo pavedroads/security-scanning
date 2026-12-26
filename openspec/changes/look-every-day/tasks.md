@@ -34,6 +34,7 @@
   - Seen: the test. The twelve images of apps that ran on 25 December were found and proven with a list in which all repositories have their new names. Six images that were really built under a new name, one of each app, were looked at on GitHub, and nothing held them up. Open: a real one from before the new name, looked at after it. The daily round does that.
 - [ ] 2.12 Look for personal e-mail addresses and private network addresses too, in images and in all our repositories. The test puts one of each into an image and into an old commit. See that both are found, and that no run shows them.
   - Not begun. Keys and passwords are looked for since the first day.
+- [x] 2.13 Draw the way of one look, and show it at the top of the README. The check of `platform-workflows` compares it with the jobs of `look.yml`. Seen on 26 December, by hand: it found nothing wrong, and with one more job it named that job.
 
 ## 3. Ready
 
