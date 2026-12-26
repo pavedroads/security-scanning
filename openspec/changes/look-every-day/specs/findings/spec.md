@@ -66,3 +66,10 @@ A key or a password that Porthos finds SHALL be changed the same day, not only d
 #### Scenario: The key of the card processor
 - **WHEN** Porthos finds it in the history of `payments` at 06:00
 - **THEN** Checkout has the task the same morning: get a new key, and end the old one
+
+### Requirement: The private repository explains itself
+The README of `security-scanning-results` SHALL open with a drawing: which kinds of issue Porthos writes there, which programs read them, and what a person does by hand. It SHALL name no app, no image and no flaw.
+
+#### Scenario: A finding on the first day
+- **WHEN** somebody new in Security opens an issue about a key, and then the README
+- **THEN** they know that they have to add `key-is-changed`, and that Porthos closes the issue at a later look

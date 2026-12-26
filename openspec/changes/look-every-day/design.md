@@ -4,6 +4,8 @@
 
 Security owns Porthos, our scanner. It opens files that other people made, all day, so it is the tool that strangers would most like to take over. This repository is public, and so is each of its runs. What was tried, and what was not, stands at the end of this page.
 
+![Pave starts a run at GitHub for one image, or every day for all. One job opens each image in a container without a network, looks for flaws and keys, and can't sign. Another job opens no image, checks the locked answer against the rules of Security, writes down the findings and signs.](../../../docs/drawings/one-look.png)
+
 ## Goals / Non-Goals
 
 **Goals:** no release waits for a look. No finding gets out. Whoever takes over the part that reads files gets nothing else.
