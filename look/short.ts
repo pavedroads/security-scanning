@@ -76,6 +76,6 @@ export function printOf(kind: string, letters: Buffer | undefined): string | nul
 
 /** How many packages can be read. None at all means that the scanners don't understand this image, and that is not the same as "clean". */
 export const packagesIn = (report: KeyReport): number => (report.Results ?? []).reduce((sum, one) => sum + (one.Packages ?? []).length, 0);
-/** The same for an image that others made, out of the list of parts that the scanner for flaws writes. A single file is no package. */
+/** The same for an image that others made, out of the list of parts that Grype writes. A single file is no package. */
 export type PartReport = { components?: { type?: string }[] };
 export const partsIn = (report: PartReport): number => (report.components ?? []).filter(one => one.type !== "file").length;

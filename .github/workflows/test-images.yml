@@ -1,5 +1,5 @@
-# Makes the images with which we try Porthos at GitHub: a clean one, one with old flaws, one with a false key, and one that nobody signed.
-# They are called porthos-test. No app has this name, so a "ready" for one of them opens nothing.
+# Makes the images with which we try our scanner at GitHub: a clean one, one with old flaws, one with a false key, and one that nobody signed.
+# They are called scanner-test. No app has this name, so a "ready" for one of them opens nothing.
 name: test-images
 on:
   push:
@@ -17,7 +17,7 @@ defaults:
   run: {shell: bash}
 
 env:
-  IMAGE: ghcr.io/pavedroads/porthos-test
+  IMAGE: ghcr.io/pavedroads/scanner-test
 
 jobs:
   make:

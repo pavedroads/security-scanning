@@ -1,6 +1,6 @@
 // An app has one name for good, such as payments. Its repository at GitHub is called product-api-payments, and company-org/repositories.yaml is the only list that ties the two together.
 // GitHub keeps an image under the name of the day on which it was built, so an app has images under each name that its repository had. No other name ever counts.
-import { appOf, namesOf } from "@pavedroads/specs/words";
+import { appOf, namesOf } from "@pavedroads/company-specs/words";
 
 /** `unclear`: why nobody can say which repository it is. */
 export type Home = { repository: string; unclear?: string };

@@ -1,14 +1,14 @@
-// security-scanning-results, the one private repository: a finding is an issue there, and one more issue says what Porthos said last about each image.
+// security-scanning-results, the one private repository: a finding is an issue there, and one more issue says what the scanner said last about each image.
 import { randomUUID } from "node:crypto";
 import { setTimeout as sleep } from "node:timers/promises";
-import { isRobot } from "@pavedroads/specs/words";
+import { isRobot } from "@pavedroads/company-specs/words";
 import { type Homes, calledNow } from "../shared/apps.ts";
 import { HANDBOOK } from "../shared/handbook.ts";
 import { RESULTS } from "../shared/names.ts";
 import { type Finding, type Issue, bodyOf, isOver, labelsOf, readFinding, titleOf } from "./findings.ts";
 import type { Call } from "./github.ts";
 
-/** What Porthos said last about one image. `ready` is the number of the signature at GitHub, so that it can be taken back. A repository has a line too, code/<name>: "looked" or "not-looked", without an image. An image that others made has the same two words. */
+/** What the scanner said last about one image. `ready` is the number of the signature at GitHub, so that it can be taken back. A repository has a line too, code/<name>: "looked" or "not-looked", without an image. An image that others made has the same two words. */
 export type Said = { image: string; answer: "ready" | "holds" | "not-looked" | "looked"; why: string | null; looked: string; until: string | null; ready: number | null };
 export type Book = { findings: Map<string, { issue?: Issue; finding: Finding }>; said: Record<string, Said>; saidIn: Issue | undefined };
 
@@ -70,7 +70,7 @@ export class Results {
   /** A line about a repository and a key in it, code/payments and "key code/payments …", under the name that it has now. So a new name starts nothing anew. `there`: the repositories that have a line. */
   now = (text: string, there: string[]): string => text.replace(CODE, (_, key: string = "", repository: string) => `${key}code/${calledNow(this.homes, repository, there)}`);
 
-  /** All that Porthos wrote, and nothing that anybody else wrote. */
+  /** All that the scanner wrote, and nothing that anybody else wrote. */
   async read(): Promise<Book> {
     const rows = new Map<number, any>();
     for (let page = 1; ; page++) {
@@ -79,7 +79,7 @@ export class Results {
       if (json.length < 100) break;
     }
     // GitHub's list knows a new issue about 5 seconds late (measured on 25 December 2026), and one issue alone at once. Another run may have written just now, so we ask for each number that the list leaves out.
-    // A pull request takes its number out of the same row. The App may not read those, so the list never shows them to us, and GitHub answers 403 for one alone. Porthos wrote none of them.
+    // A pull request takes its number out of the same row. The App may not read those, so the list never shows them to us, and GitHub answers 403 for one alone. The scanner wrote none of them.
     for (let highest = Math.max(0, ...rows.keys()), number = Math.max(1, highest - 50); ; number++) {
       if (rows.has(number)) continue;
       const one = await this.ask("GET", `/issues/${number}`, undefined, [200, 301, 403, 404, 410]);
@@ -129,8 +129,8 @@ export class Results {
     await this.keep();
     const { said, saidIn: issue } = book, end = `\n\n${START}${JSON.stringify(said)}${END}`;
     const rows = Object.entries(said).sort(([a], [b]) => a < b ? -1 : 1).map(([place, one]) => `| \`${place}\` | ${WORDS[one.answer]}${one.why ? ` (${one.why})` : ""} | ${one.looked.slice(0, 16).replace("T", " ")} | ${one.until?.slice(0, 16).replace("T", " ") ?? " "} |`);
-    const table = `What Porthos said last about each image and each repository. Times are UTC.\n\n| Image or repository | Answer | Looked at | Signed until |\n|---|---|---|---|\n${rows.join("\n")}`;
-    const body = `${table.length + end.length > ROOM ? `What Porthos said last. There are ${rows.length} lines, too many for a table here.` : table}${end}`;
+    const table = `What the scanner said last about each image and each repository. Times are UTC.\n\n| Image or repository | Answer | Looked at | Signed until |\n|---|---|---|---|\n${rows.join("\n")}`;
+    const body = `${table.length + end.length > ROOM ? `What the scanner said last. There are ${rows.length} lines, too many for a table here.` : table}${end}`;
     if (!issue) {
       const { json } = await this.ask("POST", "/issues", { title: SAID, body, labels: ["answers"] });
       book.saidIn = { number: json.number, open: true, title: SAID, body, labels: ["answers"] };
@@ -141,7 +141,7 @@ export class Results {
   }
 }
 
-export const SAID = "What Porthos said last";
+export const SAID = "What the scanner said last";
 
 export function readSaid(body: string): Record<string, Said> {
   const at = body.lastIndexOf(START);

@@ -5,7 +5,7 @@ import type { TestContext } from "node:test";
 
 /** A new empty folder for one test. It is gone when the test ends. */
 export function folder(t: TestContext): string {
-  const at = mkdtempSync(join(tmpdir(), "porthos-test-"));
+  const at = mkdtempSync(join(tmpdir(), "scanner-test-"));
   t.after(() => rmSync(at, { recursive: true }));
   return at;
 }

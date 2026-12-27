@@ -17,7 +17,7 @@ const publicKey = (bytes: Buffer): KeyObject => {
   return createPublicKey({ key: Buffer.concat([HEAD, bytes]), type: "spki", format: "der" });
 };
 const agree = (mine: KeyObject, theirs: KeyObject, first: Buffer, second: Buffer): Buffer =>
-  Buffer.from(hkdfSync("sha256", diffieHellman({ privateKey: mine, publicKey: theirs }), Buffer.concat([first, second]), "porthos answer", 32));
+  Buffer.from(hkdfSync("sha256", diffieHellman({ privateKey: mine, publicKey: theirs }), Buffer.concat([first, second]), "scanner answer", 32));
 
 /** `about` says which run and which image. It is not hidden, but the lock opens only for the same words. */
 export function seal(text: string, lock: string, about: string): Buffer {

@@ -6,7 +6,7 @@ An image that was fine in May can have a known hole in July, although nobody tou
 
 ## What Changes
 
-- Porthos, our scanner, looks at one image when Pave asks, while staging runs, and every day at our code and at everything that runs.
+- Our scanner looks at one image when Pave asks, while staging runs, and every day at our code and at everything that runs.
 - It first checks where an image comes from. Then it looks for known flaws, for keys and passwords, for bases that have ended, and in our own code for mistakes.
 - It signs "ready" for one image and for 48 hours. When it can't answer, two named people sign in its place.
 - One flaw is one finding, however many apps have it: in private, with a last day, and with somebody who mends it.
@@ -17,8 +17,8 @@ An image that was fine in May can have a known hole in July, although nobody tou
 
 ### New Capabilities
 
-- `look`: what Porthos looks at and when, what it looks for, and why the part that reads files can do nothing else
-- `ready`: the signed answer for one image, how long it counts, what stops it, and who signs when Porthos can't answer
+- `look`: what the scanner looks at and when, what it looks for, and why the part that reads files can do nothing else
+- `ready`: the signed answer for one image, how long it counts, what stops it, and who signs when the scanner can't answer
 - `findings`: one finding for one flaw, where it is kept, its last day, who hears of it, how it closes
 
 ### Modified Capabilities

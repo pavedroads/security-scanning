@@ -166,8 +166,8 @@ if (import.meta.main && process.argv[2] === "key") {
     });
   } catch { written = false; } // what went wrong is not said here: "a signature could not be taken back" would tell a stranger that there was a no
   await evenOut(started, one ? 2 : 5); // time enough for some hundred findings, so their number does not show
-  console.log(written ? "Done. What came out stands behind our sign-in." : "Porthos could not write everything down. Ask for another look, or wait for the next round.");
-  // Porthos itself is broken when it could look at nothing: then this run is red. It is not when one image can't be read or was refused.
+  console.log(written ? "Done. What came out stands behind our sign-in." : "The scanner could not write everything down. Ask for another look, or wait for the next round.");
+  // The scanner itself is broken when it could look at nothing: then this run is red. It is not when one image can't be read or was refused.
   const blind = answers.length > 0 && answers.every(answer => ["list-missing", "list-too-old", "test-missed", "broken"].includes(answer.why ?? ""));
   if (!written || blind || (!one && !code?.repositories.some(each => each.looked))) process.exitCode = 1;
 }

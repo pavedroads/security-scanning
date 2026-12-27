@@ -4,19 +4,20 @@ import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 import { cpSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { wrongWith } from "@pavedroads/specs/evidence";
-import { appRepository, handbook, ourThings, plain, programs, robots, site, statements, tools } from "@pavedroads/specs/words";
+import { wrongWith } from "@pavedroads/company-specs/evidence";
+import { appRepository, handbook, ourThings, plain, programs, robots, site, statements, tools } from "@pavedroads/company-specs/words";
 import { World, answer, digest, flaw } from "../../say/test/play.ts";
 import { readHomes } from "../apps.ts";
 import { HANDBOOK, handbookIn } from "../handbook.ts";
 import { readLists } from "../lists.ts";
 import { folder } from "./folder.ts";
+import { older } from "./older.ts";
 import { BUILD_RECORD, COPY, PARTS_LIST, READY } from "../names.ts";
 import { PROGRAMS, signersOf } from "../signers.ts";
 
 const image = digest("a");
 
-test("what Porthos signs fits the contract", async () => {
+test("what the scanner signs fits the contract", async () => {
   const world = new World(), old = flaw({ since: "2026-11-01" });
   await world.say([answer("payouts", image, { flaws: [old] })]);
   world.lists = { ...world.lists, exceptions: [{ rule: "SEC-04", app: "payouts", ends: "2027-01-20", record: "E-12" }] };
@@ -32,15 +33,15 @@ test("the names of the statements are those of the contract", () => {
   assert.equal(READY, statements.ready);
   assert.equal(COPY, statements.copy);
   assert.deepEqual([BUILD_RECORD, PARTS_LIST].filter(type => !(Object.values(statements) as string[]).includes(type)), []);
-  const ours = [...tools, ...plain, ...ourThings, ...programs], homes = readHomes([...ours, "payments", "product-api-ledger"].map(name => `${name}: platform`).join("\n"));
+  const ours = [...tools, ...plain, ...ourThings, ...programs], homes = readHomes([...ours, older("product-api-payments")[1], "product-api-ledger"].map(name => `${name}: platform`).join("\n"));
   assert.deepEqual([...homes.keys()], ["payments", "ledger"], "neither a tool nor a program of ours is an app");
   for (const name of ours) assert.notEqual(signersOf(name, homes)[0]?.kind, "app", `${name} is no app`);
   assert.deepEqual(Object.keys(PROGRAMS).filter(name => !(ours as string[]).includes(name)), [], "the contract keeps the name of each program free");
   assert.deepEqual(Object.values(PROGRAMS).filter(repository => !(tools as readonly string[]).includes(repository)), [], "and a tool of ours builds each of them");
 });
 
-test("a finding leads to the page of the handbook that opens today, and nobody has to think of Porthos when it moves", async t => {
-  const contract = fileURLToPath(new URL(".", import.meta.resolve("@pavedroads/specs/words"))), moved = folder(t), text = readFileSync(join(contract, "words.js"), "utf8");
+test("a finding leads to the page of the handbook that opens today, and nobody has to think of the scanner when it moves", async t => {
+  const contract = fileURLToPath(new URL(".", import.meta.resolve("@pavedroads/company-specs/words"))), moved = folder(t), text = readFileSync(join(contract, "words.js"), "utf8");
   assert.equal(handbookIn(contract), handbook, "the word of the contract, as Pave and the alarms read it");
   // What the comment beside the word asks for on the day on which our own name opens.
   writeFileSync(join(moved, "words.js"), text.replace(`export const handbook = '${handbook}'`, "export const handbook = site"));
@@ -59,7 +60,7 @@ test("a finding leads to the page of the handbook that opens today, and nobody h
 });
 
 test("our readers read the lists of the example company", t => {
-  const company = fileURLToPath(new URL("company", import.meta.resolve("@pavedroads/specs/package.json"))), guardrails = join(folder(t), "security-guardrails");
+  const company = fileURLToPath(new URL("company", import.meta.resolve("@pavedroads/company-specs/package.json"))), guardrails = join(folder(t), "security-guardrails");
   cpSync(join(company, "security-guardrails"), guardrails, { recursive: true });
   const card = readFileSync(join(guardrails, "rules/sec-04.yaml"), "utf8");
   for (let n = 1; n <= 10; n++) if (![3, 4].includes(n)) writeFileSync(join(guardrails, `rules/sec-${String(n).padStart(2, "0")}.yaml`), card.replace("name: sec-04", `name: sec-${String(n).padStart(2, "0")}`).replace(/^limits:.*\n/m, ""));
@@ -76,9 +77,9 @@ test("our readers read the lists of the example company", t => {
 test("the names of the repositories are read as the contract writes them", () => {
   for (const [type, app] of [["api", "payments"], ["web", "merchant-app"], ["custom", "practice-letters"]] as const) {
     const repository = appRepository(type, app);
-    for (const line of [`${repository}: checkout`, `${repository}: {team: checkout, was: app-${type}-${app}}`]) {
+    for (const line of [`${repository}: checkout`, `${repository}: {team: checkout, was: ${older(repository)[0]}}`]) {
       assert.deepEqual(readHomes(line).get(app), { repository });
-      assert.deepEqual(signersOf(app, readHomes(line)).map(one => one.under), [repository, `app-${type}-${app}`, app]);
+      assert.deepEqual(signersOf(app, readHomes(line)).map(one => one.under), [repository, ...older(repository)]);
     }
   }
 });
@@ -88,14 +89,14 @@ test("nothing runs in our jobs but our own code and the words of the contract", 
   const root = fileURLToPath(new URL("../..", import.meta.url)), read = (file: string): string => readFileSync(join(root, file), "utf8");
   const all = ["look", "say", "shared"].flatMap(place => readdirSync(join(root, place)).filter(file => file.endsWith(".ts")).map(file => join(place, file)));
   const from = (text: string): string[] => [...text.matchAll(/^import .*?"([^"]+)";$/gm)].map(([, name]) => name!).filter(name => !name.startsWith(".") && !name.startsWith("node:"));
-  assert.deepEqual([...new Set(all.flatMap(file => from(read(file))))], ["@pavedroads/specs/words"]);
-  assert.doesNotMatch(readFileSync(fileURLToPath(import.meta.resolve("@pavedroads/specs/words")), "utf8"), /^import |^export .* from |\bimport\(|\brequire\(/m, "and that file brings in no other");
+  assert.deepEqual([...new Set(all.flatMap(file => from(read(file))))], ["@pavedroads/company-specs/words"]);
+  assert.doesNotMatch(readFileSync(fileURLToPath(import.meta.resolve("@pavedroads/company-specs/words")), "utf8"), /^import |^export .* from |\bimport\(|\brequire\(/m, "and that file brings in no other");
   // Whoever takes only `look/alone.ts` from here, such as `platform-images`, has no package at all.
   const needs = (file: string, seen = new Set<string>()): Set<string> => { if (!seen.has(file)) { seen.add(file); for (const [, next] of read(file).matchAll(/^import .*?"(\.[^"]+)";$/gm)) needs(join(dirname(file), next!), seen); } return seen; };
   assert.deepEqual([...needs("look/alone.ts")].flatMap(file => from(read(file))), []);
-  const commit = (JSON.parse(read("package.json")) as { dependencies: { [name: string]: string } }).dependencies["@pavedroads/specs"]!.split("#")[1];
+  const commit = (JSON.parse(read("package.json")) as { dependencies: { [name: string]: string } }).dependencies["@pavedroads/company-specs"]!.split("#")[1];
   const fetched = [...read(".github/workflows/look.yml").matchAll(/repository: pavedroads\/company-specs, ref: (\S+), path: (\S+),/g)].map(([, ref, path]) => `${path} ${ref}`);
-  assert.deepEqual(fetched, [...Array(3).fill(`node_modules/@pavedroads/specs ${commit}`), "company-specs main"], "the workflow takes the commit that package.json names, and reads only one word of the newest one");
+  assert.deepEqual(fetched, [...Array(3).fill(`node_modules/@pavedroads/company-specs ${commit}`), "company-specs main"], "the workflow takes the commit that package.json names, and reads only one word of the newest one");
   assert.doesNotMatch(read(".github/workflows/look.yml"), /npm (ci|install)|npx/);
-  assert.deepEqual(read(".github/workflows/look.yml").match(/sender\.\S+( == \S+)?/g), [`sender.id == ${robots.pave})`], "only Pave starts a look, and a workflow has to know it by the same number as our programs");
+  assert.deepEqual(read(".github/workflows/look.yml").match(/sender\.\S+( == \S+)?/g), [`sender.id == ${robots.platform})`], "only Pave starts a look, and a workflow has to know it by the same number as our programs");
 });

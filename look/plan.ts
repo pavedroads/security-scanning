@@ -71,8 +71,8 @@ const cards = (folder: string): Asked[] => yaml(folder).map(file => readFileSync
   .map(text => ({ name: `images/${field(text, "name")}`, image: field(text, "image")?.split("@")[1] ?? "" })).filter(one => isName(one.name) && isDigest(one.image));
 
 /** Everything of ours. A name in our registry that no repository of ours builds is on the list too: then nobody can prove where it comes from, and Security hears of it. */
-export function everything(folders: { deployments: string; clusters: string; images: string }): Asked[] {
-  const theirs = built(folders.clusters), all = [...cells(folders.deployments), ...programs(folders.clusters).map(one => theirs.includes(one.name) ? { ...one, repository: "platform-clusters" } : one), ...cards(folders.images)];
+export function everything(folders: { platformDeployments: string; platformClusters: string; platformImages: string }): Asked[] {
+  const theirs = built(folders.platformClusters), all = [...cells(folders.platformDeployments), ...programs(folders.platformClusters).map(one => theirs.includes(one.name) ? { ...one, repository: "platform-clusters" } : one), ...cards(folders.platformImages)];
   return [...new Map(all.map(one => [`${one.name}@${one.image}`, one])).entries()].sort(([a], [b]) => a < b ? -1 : 1).map(([, one]) => one);
 }
 
@@ -91,7 +91,7 @@ async function lookedToday(): Promise<boolean> {
 
 if (import.meta.main) {
   const one = oneImage(readEvent()), done = !one && process.env["GITHUB_EVENT_NAME"] === "schedule" && await lookedToday(), clusters = "platform-clusters";
-  const ours = one || done ? [] : everything({ deployments: "platform-deployments", clusters, images: "platform-images" }), rest = one || done ? [] : others(clusters, ours), names = (list: Asked[]): string => list.map(each => `${each.name}@${each.image}`).join("\n");
+  const ours = one || done ? [] : everything({ platformDeployments: "platform-deployments", platformClusters: clusters, platformImages: "platform-images" }), rest = one || done ? [] : others(clusters, ours), names = (list: Asked[]): string => list.map(each => `${each.name}@${each.image}`).join("\n");
   console.log(one ? "One image, because Pave asked." : done ? "Pave's round has looked at everything today, so there is nothing to do." : `Everything of ours that runs, and every image that we may build on: ${ours.length}\n${names(ours)}\nWhat others made and we run, looked at for known flaws: ${rest.length}\n${names(rest)}`);
   appendFileSync(process.env["GITHUB_OUTPUT"]!, `needed=${!done}\neverything=${!one && !done}\nat=${new Date().toISOString()}\nnumbers=${JSON.stringify(one ? ["0"] : jobs(ours.length, rest.length))}\nlist=${JSON.stringify([...ours, ...rest])}\n`);
 }

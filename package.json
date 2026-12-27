@@ -1,5 +1,5 @@
 {
-  "name": "@pavedroads/porthos",
+  "name": "@pavedroads/security-scanning",
   "version": "0.0.0",
   "description": "Looks at every image before it goes live, and every day after that",
   "license": "MIT",
@@ -17,6 +17,6 @@
     "typescript": "7.1.2"
   },
   "dependencies": {
-    "@pavedroads/specs": "github:pavedroads/company-specs#eaaea974fee87a25f9cafee6c762ce853b3c1d3d"
+    "@pavedroads/company-specs": "github:pavedroads/company-specs#df7db1a276fde7f604a3d6f959f6dcb70b3899c4"
   }
 }

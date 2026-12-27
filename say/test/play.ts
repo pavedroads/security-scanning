@@ -3,6 +3,7 @@ import { type Answer, type CodeAnswer, type Flaw, type Key, nothing } from "../.
 import type { Homes } from "../../shared/apps.ts";
 import { HANDBOOK } from "../../shared/handbook.ts";
 import type { Lists } from "../../shared/lists.ts";
+import { older } from "../../shared/test/older.ts";
 import { type Said, Results } from "../results.ts";
 import { sayAll } from "../say.ts";
 import { StandIn } from "./stand-in-github.ts";
@@ -13,8 +14,8 @@ export const BASE = digest("f");
 const APPS = ["ledger", "merchant-app", "payments", "payouts", "refunds"];
 /** Where the code of each app lies, by the name of today. */
 export const homes: Homes = new Map(APPS.map(app => [app, { repository: `product-${app === "merchant-app" ? "web" : "api"}-${app}` }]));
-/** The same from before the type of an app stood in front. Only for the tests in which a repository gets its name of today. */
-export const older: Homes = new Map(APPS.map(app => [app, { repository: app }]));
+/** The same with the first name of each repository. Only for the tests in which a repository gets its name of today. */
+export const firstHomes: Homes = new Map([...homes].map(([app, { repository }]) => [app, { repository: older(repository)[1] }]));
 export const lists = (change: Partial<Lists> = {}): Lists => ({
   versions: { app: ["v1.0.0"], tool: ["v1.0.0"] }, blocked: [], rules: { "SEC-01": 1, "SEC-04": 1, "SEC-10": 1 }, days: { serious: 14, attacked: 0 }, exceptions: [],
   cards: new Map([["node-26", { name: "node-26", use: "base", ends: "2027-09" }], ["java-25", { name: "java-25", use: "base", ends: "2027-09" }]]), homes, ...change,

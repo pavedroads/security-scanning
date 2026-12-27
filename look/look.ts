@@ -20,7 +20,7 @@ import { flawsInUse, scannersWork, see } from "./see.ts";
 async function prepare(work: string): Promise<{ lists: string; inUse: Set<string>; why: Why }> {
   const lists = join(work, "lists");
   mkdirSync(lists);
-  chmodSync(lists, 0o777); // the scanner writes here, and in its container it is nobody
+  chmodSync(lists, 0o777); // Grype writes here, and in its container it is nobody
   const [fetched, inUse] = await Promise.all([fetchLists(lists).then(() => true, () => false), flawsInUse()]);
   return { lists, inUse, why: !fetched ? "list-missing" : await scannersWork(join(work, "test"), lists).catch(() => false) ? null : "test-missed" };
 }

@@ -26,7 +26,7 @@ test("Twenty flaws in one Cilium", async () => {
   assert.match(entry!.body, /The scanner names no newer version of the program itself/);
   assert.match(entry!.body, /What to do: look for the maker's first version after `v1\.19\.12` .* names this image: `rules\/start-images\/platform\.txt`, `stores\/images\.list`/);
   assert.equal(readFinding(entry!.body)!.team, "platform");
-  // pave-approval looks for the whole digest in open findings, and Pave for the name of an app before the @. Neither may ever find an image of others here.
+  // The approval service looks for the whole digest in open findings, and Pave for the name of an app before the @. Neither may ever find an image of others here.
   assert.ok(!entry!.body.includes(digest("a")));
   assert.deepEqual([said[0]!.answer, said[0]!.ready, world.signatures.size], ["looked", null, 0], "no ready and no no");
 
@@ -46,7 +46,7 @@ test("an entry closes when the image is gone, and stays when nobody could look",
   const world = new World(), one = others("quay.io/keycloak/keycloak:26.8.4", digest("a"), [flaw()]), open = () => world.findings().map(each => each.title);
   await world.say([one], "2026-12-25", whole);
   await world.say([others(one.name, one.image, [], { state: "not-looked", why: "cannot-fetch" })], "2026-12-26", whole);
-  assert.deepEqual(open(), ["quay.io/keycloak/keycloak: take a newer version", "Porthos could not look at every image that others made"]);
+  assert.deepEqual(open(), ["quay.io/keycloak/keycloak: take a newer version", "The scanner could not look at every image that others made"]);
   await world.say([answer("refunds", digest("b"))], "2026-12-27", whole);
   assert.deepEqual(open(), [], "it runs no more, so both close");
 });
@@ -56,12 +56,12 @@ test("An image that nobody can read", async () => {
   await world.say([pause("cannot-read"), others(`${cilium}:v1`, digest("b"))], "2026-12-25", whole);
   const [entry, ...more] = world.findings();
   assert.equal(more.length, 0);
-  assert.equal(entry!.title, "Porthos could not look at every image that others made");
+  assert.equal(entry!.title, "The scanner could not look at every image that others made");
   assert.match(entry!.body, /^That is not the same as "nothing found"/);
   assert.match(entry!.body, /\| `cr\.example\.dev\/platform\/empty:3\.6@a{12}` \| The scanner knows nothing of what is inside\. \|/);
   assert.ok(!entry!.body.includes("cilium"));
   assert.equal(labels(entry!), "finding,platform");
-  assert.match(world.github.issues.find(one => one.title === "What Porthos said last")!.body, /empty:3\.6@a{12}` \| \*\*not looked\*\* \(cannot-read\)/);
+  assert.match(world.github.issues.find(one => one.title === "What the scanner said last")!.body, /empty:3\.6@a{12}` \| \*\*not looked\*\* \(cannot-read\)/);
   await world.say([pause(null)], "2026-12-26", whole);
   assert.equal(world.findings().length, 0, "the next round could look, so it closes");
 });

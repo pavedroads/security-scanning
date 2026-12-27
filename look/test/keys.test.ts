@@ -1,4 +1,4 @@
-// A key in an image is found wherever it lies, by the real scanner in its container.
+// A key in an image is found wherever it lies, by the real Trivy in its container.
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { join } from "node:path";

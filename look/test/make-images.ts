@@ -6,7 +6,7 @@ import { testFiles } from "../test-image.ts";
 
 const folder = process.argv[2] ?? "work/images", all = testFiles();
 const pick = (...names: string[]): Record<string, string> => Object.fromEntries(Object.entries(all).filter(([name]) => names.some(one => name.startsWith(one))));
-const own = { "app/package.json": JSON.stringify({ name: "porthos-test", version: "1.0.0", license: "MIT" }) };
+const own = { "app/package.json": JSON.stringify({ name: "scanner-test", version: "1.0.0", license: "MIT" }) };
 const images: Record<string, Record<string, string>> = {
   clean: { ...own, "app/made.txt": `${new Date().toISOString()}\n` },
   "old-flaw": { ...own, ...pick("etc/", "var/", "app/node_modules/lodash") },

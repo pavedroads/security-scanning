@@ -24,7 +24,7 @@ test("serious is what the maker says, and the public scale only when they say no
 
 test("Attackers use it", () => {
   assert.equal(flaws([found({ severity: "Low" })], ["CVE-2026-1234"]).flaws[0]!.attacked, true, "from CISA, straight");
-  assert.equal(flaws([found({ severity: "Low", knownExploited: [{}] })]).flaws[0]!.attacked, true, "from the scanner's own copy");
+  assert.equal(flaws([found({ severity: "Low", knownExploited: [{}] })]).flaws[0]!.attacked, true, "from Grype's own copy");
   assert.equal(flaws([found({ id: "GHSA-aaaa-bbbb-cccc", severity: "Low" }, {}, [{ id: "CVE-2026-1234" }])], ["CVE-2026-1234"]).flaws[0]!.id, "CVE-2026-1234", "under its public number, whoever found it");
 });
 

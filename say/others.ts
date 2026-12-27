@@ -63,5 +63,5 @@ export function wordsOfTheirs(finding: Finding): string[] {
 /** Why nobody could look, in words. */
 export const WHY: Partial<Record<NonNullable<Why>, string>> = {
   "cannot-fetch": "Its registry did not give it to us.", "cannot-read": "The scanner knows nothing of what is inside.",
-  "list-missing": "The list of flaws did not come.", "list-too-old": "The list of flaws is too old.", "test-missed": "The scanners missed what stands in our test image.", broken: "The look broke off.",
+  "list-missing": "The list of flaws did not come.", "list-too-old": "The list of flaws is too old.", "test-missed": "The scanner missed what stands in our test image.", broken: "The look broke off.",
 };

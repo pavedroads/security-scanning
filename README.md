@@ -2,7 +2,7 @@
 
 Looks at every image before it goes live, and every day after that. What it promises, and how far it is: [the spec](openspec/changes/look-every-day/proposal.md), and [what is done and what is not](openspec/changes/look-every-day/tasks.md).
 
-Porthos, our scanner, fetches one image, checks who built it, opens it in a container without a network, and looks for known flaws, keys and passwords. Then it says one of three things: **ready** (signed, for 48 hours), **not ready** (a finding, in private), or **not looked** (never "nothing found").
+Our scanner fetches one image, checks who built it, opens it in a container without a network, and looks for known flaws, keys and passwords. Then it says one of three things: **ready** (signed, for 48 hours), **not ready** (a finding, in private), or **not looked** (never "nothing found").
 
 It is for Security, who own it, and for every team that puts something live: without "ready" nothing reaches production.
 
@@ -21,9 +21,9 @@ It is for Security, who own it, and for every team that puts something live: wit
 
 Pave starts [`look.yml`](.github/workflows/look.yml) with `{app, image}`. Everybody can read the run, so it looks the same whatever comes out: same steps, same lines, same length of time. The short answer is locked with a key that `say` makes for this one run. The run does not say about which image Pave asked.
 
-`app` is the app by its own name, such as `payments`. Its repository is called otherwise. `repositories.yaml` of [`company-org`](https://github.com/pavedroads/company-org) says so, and nothing else does: `product-api-payments: checkout`. GitHub keeps an image under the name that the repository had when it was built. So Porthos looks for it under the name of today first, and then under each name that this repository had before (`namesOf` in [`company-specs`](https://github.com/pavedroads/company-specs)). It counts only when it was built in this repository: under one of its own names, and with its number at GitHub.
+`app` is the app by its own name, such as `payments`. Its repository is called otherwise. `repositories.yaml` of [`company-org`](https://github.com/pavedroads/company-org) says so, and nothing else does: `product-api-payments: checkout`. GitHub keeps an image under the name that the repository had when it was built. So the scanner looks for it under the name of today first, and then under each name that this repository had before (`namesOf` in [`company-specs`](https://github.com/pavedroads/company-specs)). It counts only when it was built in this repository: under one of its own names, and with its number at GitHub.
 
-Every day at 05:00 Pave starts it with nothing, and then Porthos looks at everything that runs, at every image that we may build on, and for keys in all our repositories with their whole history. That round signs nothing. It takes a "ready" back when something stands against it now, or when its image has left everything that runs, and it closes the findings that nothing has any more. At 06:37 GitHub's own clock should start a round too, for the day on which Pave is down. It stops at once when one of today has ended well. GitHub may start it hours late: the first one came on 25 December 2026 at 14:13.
+Every day at 05:00 Pave starts it with nothing, and then the scanner looks at everything that runs, at every image that we may build on, and for keys in all our repositories with their whole history. That round signs nothing. It takes a "ready" back when something stands against it now, or when its image has left everything that runs, and it closes the findings that nothing has any more. At 06:37 GitHub's own clock should start a round too, for the day on which Pave is down. It stops at once when one of today has ended well. GitHub may start it hours late: the first one came on 25 December 2026 at 14:13.
 
 ## What others made
 
@@ -35,9 +35,9 @@ More than half of the images that we run were made by others, such as Keycloak a
 - **It closes by itself,** when the image is mended or gone. When no flaw in it has a mend, there is no entry.
 - **An image that nobody could fetch or read is told too,** in one entry for all of them. It never counts as fine.
 
-When something can't be reached, or a job breaks off, Porthos says "not looked", for an image and for a repository. Security gets a finding when nobody could look into a repository. When `company-org` names two repositories for one app, it says "not looked" for each image of this app until the list is clear again, and goes on with all others.
+When something can't be reached, or a job breaks off, the scanner says "not looked", for an image and for a repository. Security gets a finding when nobody could look into a repository. When `company-org` names two repositories for one app, it says "not looked" for each image of this app until the list is clear again, and goes on with all others.
 
-What a stranger can still see: a "ready" is a public signature that names its run, and what stands in staging is public too. So whoever takes the digest from there sees whether it has a "ready". If it has none, although a run that began right after it has ended well, they can guess that Porthos said no. The run itself does not tell them, and they never see what Porthos found.
+What a stranger can still see: a "ready" is a public signature that names its run, and what stands in staging is public too. So whoever takes the digest from there sees whether it has a "ready". If it has none, although a run that began right after it has ended well, they can guess that the scanner said no. The run itself does not tell them, and they never see what the scanner found.
 
 ## What stops a "ready"
 
@@ -46,7 +46,7 @@ What a stranger can still see: a "ready" is a public signature that names its ru
 - a key or a password inside, wherever it lies. The one exception is a package of somebody else in `node_modules`: many bring keys for their own tests, which everybody can read. Security hears of those, and they stop nothing
 - a base that has ended or left the list
 - an image or a base that Security blocked, and a build by a version that Security has not added
-- no proof of where the image comes from. Then Porthos does not even open it
+- no proof of where the image comes from. Then the scanner does not even open it
 
 ## Try it
 
@@ -66,7 +66,7 @@ LOOK_GB=3 node look/alone.ts docker.io/library/alpine:3.23@sha256:469c9ea410b921
 
 This one has flaws that a newer Alpine mends, so you see what an answer looks like. It ends with 0 when nothing speaks against the image, with 1 when something does, and with 2 when it could not look. With a second image behind the first one it counts only what the second did not have. That is how a new copy of a base is looked at.
 
-## For programs that read what Porthos says
+## For programs that read what the scanner says
 
 **A yes** is a statement of the type `https://pavedroads.dev/evidence/ready/v1`, kept at GitHub with this repository. Only this signer counts:
 
@@ -80,13 +80,13 @@ gh attestation verify oci://ghcr.io/pavedroads/<repository>@sha256:... --repo pa
 
 **A no** is an open issue in `security-scanning-results`, written by our App `security-scanning`, with the label `holds` and the full digest of the image in its text. Know who wrote an issue there by the number of the account, and never by its name: `isRobot(issue.user, 'security-scanning')`, from [`company-specs`](https://github.com/pavedroads/company-specs#a-robot-goes-by-its-number). An image that has a flaw and may go live all the same is named there without its full digest. Each image has its own fix and its own last day there (`images`), because Debian and Alpine mend the same flaw on different days. `fix` and `lastDay` at the top are those of the image whose day comes first.
 
-**An exception** for SEC-04 counts for one finding. Pave names it once, in the ask: `{app, image, exception: {record: "E-12", finding: 41}}`, with the number of the issue. Porthos looks whether Security's file is there, writes the exception onto this finding, and never moves it to another.
+**An exception** for SEC-04 counts for one finding. Pave names it once, in the ask: `{app, image, exception: {record: "E-12", finding: 41}}`, with the number of the issue. The scanner looks whether Security's file is there, writes the exception onto this finding, and never moves it to another.
 
 **An image that others made** has one open issue with the labels `finding` and `platform`, and never with `holds`. In the last lines `team` is `platform`, and `mends` says for each version what is mended where. Its digest stands there with 12 letters only, so nobody takes it for a no.
 
 **The address of our handbook** in each finding is read anew at every look: the word `handbook` in `words.js` of [`company-specs`](https://github.com/pavedroads/company-specs).
 
-**Both answers**, and "not looked", stand in the issue "What Porthos said last" (label `answers`). Its last lines are JSON: `{"refunds@9f2c61d4e07b": {"image", "answer": "ready" | "holds" | "not-looked", "why", "looked", "until", "ready"}}`. An app stands there by its own name. Each of our repositories has a line too, by the name that it has at GitHub today, such as `code/security-scanning`, and so has each image that others made: "looked" or "not-looked". When a repository gets a new name, its line and its findings go on under it.
+**Both answers**, and "not looked", stand in the issue "What the scanner said last" (label `answers`). Its last lines are JSON: `{"refunds@9f2c61d4e07b": {"image", "answer": "ready" | "holds" | "not-looked", "why", "looked", "until", "ready"}}`. An app stands there by its own name. Each of our repositories has a line too, by the name that it has at GitHub today, such as `code/security-scanning`, and so has each image that others made: "looked" or "not-looked". When a repository gets a new name, its line and its findings go on under it.
 
 ## Where the rest is written
 

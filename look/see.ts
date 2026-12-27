@@ -7,7 +7,7 @@ import { MUST_FIND, writeImage } from "./test-image.ts";
 
 const CISA = "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json";
 
-/** The list of flaws in use, straight from CISA. The scanner brings a copy from last night, so a missing answer only makes ours a day older. */
+/** The list of flaws in use, straight from CISA. Grype brings a copy from last night, so a missing answer only makes ours a day older. */
 export async function flawsInUse(): Promise<Set<string>> {
   try {
     const answer = await fetch(CISA, { signal: AbortSignal.timeout(60_000) });
@@ -25,7 +25,7 @@ export async function scannersWork(folder: string, lists: string): Promise<boole
   return MUST_FIND.flaws.every(id => flaws.includes(id)) && MUST_FIND.keys.every(file => keys.some(key => key.at.startsWith(`${file}:`)));
 }
 
-/** All keys in an image: those that the scanner sees by itself, and those behind the places that it never opens. */
+/** All keys in an image: those that Trivy sees by itself, and those behind the places that it never opens. */
 export async function keysAt(folder: string, { layers, files }: Pick<Brought, "layers" | "files">, report: KeyReport): Promise<Key[]> {
   const seen = keysIn(report), behind = keysIn(JSON.parse(await keysBehind(folder, files)) as KeyReport);
   const places = seen.map(key => ({ layer: files[layers.indexOf(key.layer ?? "")] ?? "", path: key.path.replace(/^\//, ""), offset: key.offset }));

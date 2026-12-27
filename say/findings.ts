@@ -36,7 +36,7 @@ export function readFinding(body: string): Finding | undefined {
   if (at < 0) return undefined;
   try {
     const finding = JSON.parse(body.slice(at + START.length, body.indexOf(END, at))) as Finding;
-    // What was written before 25 December 2026, 05:00, has no `fixes`: there the days of several makers were mixed, so they are taken from the scanner again.
+    // What was written before 25 December 2026, 05:00, has no `fixes`: there the days of several makers were mixed, so they are taken from Grype again.
     return typeof finding.key === "string" && isMap(finding.images) && isMap(finding.exceptions) ? { ...finding, fixes: isMap(finding.fixes) ? finding.fixes : {} } : undefined;
   } catch {
     return undefined;
@@ -99,7 +99,7 @@ export function mergeCode(before: Map<string, Finding>, { looked, repositories }
   }
   const images: Finding["images"] = {};
   for (const { name, part, looked: could, more } of repositories) {
-    const notes = [!could && (part === "ours" ? "not looked at" : "pull requests from outside: not looked at"), more > 0 && `${more} more keys than Porthos can list${part === "ours" ? "" : ", in pull requests from outside"}`].filter(Boolean).join(", ");
+    const notes = [!could && (part === "ours" ? "not looked at" : "pull requests from outside: not looked at"), more > 0 && `${more} more keys than the scanner can list${part === "ours" ? "" : ", in pull requests from outside"}`].filter(Boolean).join(", ");
     if (notes) images[codeOf(name)] = { version: null, in: null, serious: false, attacked: false, fix: null, since: null, lastDay: null, holds: false, exception: null, looked, note: [images[codeOf(name)]?.note, notes].filter(Boolean).join(", ") };
   }
   const old = before.get(BLIND);
@@ -129,7 +129,7 @@ export function titleOf(finding: Finding): string {
     case "base": return `The base ${app} ${finding.what === "ended" ? "has ended" : "is not on our list any more"}`;
     case "blocked": return finding.what === "base" ? `Security blocked a build of the base ${finding.key.split(" ").at(-1)}` : `Security blocked an image of ${app}`;
     case "proof": return `Nobody can prove where an image of ${app} comes from`;
-    case "blind": return finding.key === BLIND_OTHERS ? "Porthos could not look at every image that others made" : "Porthos could not look for keys everywhere";
+    case "blind": return finding.key === BLIND_OTHERS ? "The scanner could not look at every image that others made" : "The scanner could not look for keys everywhere";
     case "others": return titleOfTheirs(finding);
   }
 }
@@ -158,14 +158,14 @@ function words(finding: Finding): string[] {
     case "base": return [finding.what === "ended" ? "The maker of this base no longer mends it. Nothing new goes live on it (SEC-10)." : "Security or Platform took this base off the list. Nothing new goes live on it (SEC-10).", "Take the base that the card names as the next one."];
     case "blocked": return ["It stands in `security-guardrails/blocked.yaml`. The run record behind the line says why."];
     case "moved": return [`The name of this version in our registry leads to another image: \`${finding.what}\`. Somebody has pushed over it.`, "Nothing of ours starts an image by its name, so what runs is still the right one. Security finds out who did it."];
-    case "proof": return [MISSING[finding.what ?? ""] ?? MISSING["name"]!, "Porthos did not open it. Security finds out who pushed it."];
+    case "proof": return [MISSING[finding.what ?? ""] ?? MISSING["name"]!, "The scanner did not open it. Security finds out who pushed it."];
     case "others": return wordsOfTheirs(finding);
     case "blind": return ["That is not the same as \"nothing found\". The next daily round tries again. When a repository stands here two days in a row, Security finds out why."];
   }
 }
 
 export function bodyOf(finding: Finding, handbook = HANDBOOK): string {
-  const end = `${START}${JSON.stringify(finding)}${END}\nPorthos writes this text anew at every look. What somebody changes by hand is gone after the next one.\n`;
+  const end = `${START}${JSON.stringify(finding)}${END}\nThe scanner writes this text anew at every look. What somebody changes by hand is gone after the next one.\n`;
   if (finding.kind === "others") return `${words(finding).join("\n")}\n\n${end}`;
   const rows = Object.entries(finding.images).sort(([a], [b]) => a < b ? -1 : 1).map(([place, one]) => {
     const goes = one.exception ? `yes, with ${one.exception}` : one.holds ? "**no**" : "yes";
