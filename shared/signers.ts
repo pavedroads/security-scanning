@@ -7,6 +7,7 @@ import { BUILD_RECORD, COPY, ORGANISATION, PARTS_LIST, isName } from "./names.ts
 export const PROGRAMS: Record<string, string> = {
   pave: "platform-cli", portal: "platform-cli",
   people: "platform-clusters", letterbox: "platform-clusters", outward: "platform-clusters", look: "platform-clusters", "by-hand": "platform-clusters", "staff-door": "platform-clusters",
+  "agents-place": "platform-clusters", "look-door": "platform-clusters", blocked: "platform-clusters", "last-check-test": "platform-clusters",
   approval: "security-guardrails",
   agents: "platform-agents",
 };
