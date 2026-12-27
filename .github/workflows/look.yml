@@ -1,7 +1,7 @@
 # Porthos looks at one image when Pave asks, and every day at everything that runs.
 # Two kinds of jobs. `look` opens what strangers may have made, and may do nothing else: one machine for each image of ours, and one for about 14 that others made. `say` may write and sign, and gets only short answers.
 # Everybody can read this run: its lines, its files, how long each part took. So it looks the same whatever comes out, and it does not say about which image Pave asked.
-# GitHub trusts exactly this file on main with the App porthos, and only for these two starts. So there is no start by hand here: that is a repository_dispatch too.
+# GitHub trusts exactly this file on main with the App security-scanning, and only for these two starts. So there is no start by hand here: that is a repository_dispatch too.
 name: look
 run-name: "look${{ github.event.client_payload.app == null && ', everything' || '' }}" # so that GitHub's clock finds the round that Pave started
 on:
@@ -20,7 +20,7 @@ defaults:
 
 jobs:
   plan:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event.sender.login == 'pavedroads-pave[bot]')
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event.sender.id == 373334347) # the App pave. A name can change, its number can't
     runs-on: ubuntu-26.04
     timeout-minutes: 10
     permissions:
@@ -46,7 +46,7 @@ jobs:
         with: {repository: pavedroads/platform-images, ref: main, path: platform-images, persist-credentials: false}
       - name: Fetch the words that all our programs share # at the commit that package.json names, and never from main: this one is run
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: {repository: pavedroads/company-specs, ref: ac4efaad971c5b893991ed9f4c3df21a74cc54de, path: node_modules/@pavedroads/specs, persist-credentials: false}
+        with: {repository: pavedroads/company-specs, ref: eaaea974fee87a25f9cafee6c762ce853b3c1d3d, path: node_modules/@pavedroads/specs, persist-credentials: false}
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: {node-version: 26.15.1, package-manager-cache: false}
       - name: Make the list
@@ -81,7 +81,7 @@ jobs:
         with: {repository: pavedroads/company-org, ref: main, path: company-org, persist-credentials: false}
       - name: Fetch the words that all our programs share # at the commit that package.json names, and never from main: this one is run
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: {repository: pavedroads/company-specs, ref: ac4efaad971c5b893991ed9f4c3df21a74cc54de, path: node_modules/@pavedroads/specs, persist-credentials: false}
+        with: {repository: pavedroads/company-specs, ref: eaaea974fee87a25f9cafee6c762ce853b3c1d3d, path: node_modules/@pavedroads/specs, persist-credentials: false}
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: {node-version: 26.15.1, package-manager-cache: false}
       - name: Look
@@ -122,7 +122,7 @@ jobs:
     permissions:
       contents: read
       actions: read # to fetch the answers
-      id-token: write # to sign, and to be the App porthos
+      id-token: write # to sign, and to be the App security-scanning
       attestations: write # to keep the signature at GitHub
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -138,7 +138,7 @@ jobs:
         with: {repository: pavedroads/company-org, ref: main, path: company-org, persist-credentials: false}
       - name: Fetch the words that all our programs share # at the commit that package.json names, and never from main: this one is run
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: {repository: pavedroads/company-specs, ref: ac4efaad971c5b893991ed9f4c3df21a74cc54de, path: node_modules/@pavedroads/specs, persist-credentials: false}
+        with: {repository: pavedroads/company-specs, ref: eaaea974fee87a25f9cafee6c762ce853b3c1d3d, path: node_modules/@pavedroads/specs, persist-credentials: false}
       - name: Fetch the newest words too # only the address of our handbook is read there, and nothing in it is run
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: {repository: pavedroads/company-specs, ref: main, path: company-specs, persist-credentials: false}

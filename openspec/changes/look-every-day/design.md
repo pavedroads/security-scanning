@@ -18,7 +18,7 @@ Security owns Porthos, our scanner. It opens files that other people made, all d
 
 **Two jobs.** The first fetches the image, the lists of flaws and the two lists of `security-guardrails/rules`, then opens the image in a container without a network, a sign-in or a right. It hands over a short answer in a fixed form (JSON Schema). The second checks that form, writes the finding and signs. `platform-images` uses the first alone. Looked at: one job. Then whoever takes over the reading finds the right to sign beside it, and in 2026 a well-known scanner was taken over.
 
-**An App that needs no key.** GitHub trusts `look.yml` on `main` of this repository, and nothing else: another file, branch or event got no right (tried on 25 December). The App may write issues and signatures, and sits in this repository and in `security-scanning-results` only. Until the App `sign-in` is there, people sign in through this one (`platform-cli/sign-in`), and what they write that way is never the word of Porthos.
+**An App that needs no key.** GitHub trusts `look.yml` on `main` of this repository, and nothing else: another file, branch or event got no right (tried on 25 December). The App may write issues and signatures, and sits in this repository and in `security-scanning-results` only. Porthos believes only what its own robot wrote, and knows it by the number of its account: whoever has its name one day is still nobody.
 
 **Pave asks, and a no is said in private.** Pave starts `look.yml` on `main` with the app and the digest. A yes is the signature. A no stands in `security-scanning-results`, where Pave and `pave-approval` read it, and the run ends as well as any other. Looked at: the build asks for the look. It would need a right in another repository.
 
@@ -67,7 +67,7 @@ Security owns Porthos, our scanner. It opens files that other people made, all d
 
 ## Tried on 25 December 2026, at GitHub
 
-- The App `pave` starts the run, and the run is the App `porthos` without a key. A look takes 5 to 8 minutes, depending on how long GitHub lets a job wait. Everything that ran (16 images, 19 repositories) took 12 minutes.
+- The App `pave` starts the run, and the run is the App `security-scanning` without a key. A look takes 5 to 8 minutes, depending on how long GitHub lets a job wait. Everything that ran (16 images, 19 repositories) took 12 minutes.
 - The second job signs, and `gh attestation verify` accepts only this workflow on `main`.
 - A signature is taken back by its number. The build record of the same image stays. Whoever asks with a sign-in sees it at once, everybody else within a minute, because GitHub keeps public answers for 60 seconds.
 - GitHub's list of issues shows a new issue about 5 seconds late. So we ask for the numbers that it leaves out, and no finding is written twice.

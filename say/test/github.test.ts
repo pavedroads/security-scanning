@@ -52,7 +52,7 @@ test("why GitHub does not take this run for the App: strangers may read it, so i
   };
   const pass: [number, object] = [200, { value: "a pass" }], secret = { message: "a secret word" };
   assert.equal(await why([403, secret]), "GitHub gives no pass: 403");
-  assert.equal(await why(pass, [401, secret]), "GitHub does not take this run for the App porthos: 401");
-  assert.equal(await why(pass, [200, { id: 7 }], [422, secret]), "GitHub gives no token for the App porthos: 422");
+  assert.equal(await why(pass, [401, secret]), "GitHub does not take this run for the App security-scanning: 401");
+  assert.equal(await why(pass, [200, { id: 7 }], [422, secret]), "GitHub gives no token for the App security-scanning: 422");
   assert.equal(await why(pass, [200, { id: 7 }], [201, { token: "the token" }]), "the token");
 });

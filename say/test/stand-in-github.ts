@@ -1,8 +1,10 @@
-// Plays security-scanning-results at GitHub: issues, labels, and nothing else. Whoever calls is the App porthos.
+// Plays security-scanning-results at GitHub: issues, labels, and nothing else. Whoever calls is the App security-scanning.
+import { robots } from "@pavedroads/specs/words";
 import type { Call } from "../github.ts";
-import { US } from "../../shared/names.ts";
 
-export type Row = { number: number; title: string; body: string; state: "open" | "closed"; labels: { name: string }[]; user: { login: string; type: string } };
+export type Row = { number: number; title: string; body: string; state: "open" | "closed"; labels: { name: string }[]; user: { login: string; id?: number; type: string } };
+/** Porthos itself, by the number that its robot has at GitHub. */
+export const US: Row["user"] = { login: "pavedroads-security-scanning[bot]", id: robots["security-scanning"], type: "Bot" };
 
 export class StandIn {
   issues: Row[] = [];
@@ -13,8 +15,8 @@ export class StandIn {
   calls: string[] = [];
 
   /** Somebody opens an issue. Without a name it is Porthos itself. */
-  open(title: string, body: string, labels: string[] = [], login = US, type = "Bot"): Row {
-    const row: Row = { number: Math.max(0, ...this.issues.map(one => one.number), ...this.gone) + 1, title, body, state: "open", labels: labels.map(name => ({ name })), user: { login, type } };
+  open(title: string, body: string, labels: string[] = [], user = US): Row {
+    const row: Row = { number: Math.max(0, ...this.issues.map(one => one.number), ...this.gone) + 1, title, body, state: "open", labels: labels.map(name => ({ name })), user };
     this.issues.push(row);
     this.born.set(row.number, this.calls.length);
     return row;
