@@ -50,8 +50,8 @@
 
 ## 4. Findings
 
-- [ ] 4.1 Keep one finding for one flaw. The test finds the same flaw in five apps, on two days: there is one issue, with five names. Close it by hand, and see it open again after the next look. Write one by hand, and one with the token that a person gets at our sign-in, and see that Pave believes neither.
-  - Seen in tests, and at GitHub for one image on two runs. Open: a person's token from our sign-in, together with Pave.
+- [ ] 4.1 Keep one finding for one flaw. The test finds the same flaw in five apps, on two days: there is one issue, with five names. Close it by hand, and see it open again after the next look. Write one by hand, and see that Pave does not believe it. Try to write one with the token that a person gets at our sign-in, and see that GitHub refuses it.
+  - Seen in tests, and at GitHub for one image on two runs. Open: a person's token from our sign-in, at GitHub.
 - [x] 4.2 Read the limits from the card of SEC-04. Set the clock of a test to the day a fix came, to day 14 and to day 15, and see "ready" twice, and then a no.
 - [ ] 4.3 Tell whoever can mend it. See that a flaw in a base goes to Platform, one in a package to its team, that `upkeep` starts within the hour, and that one message is waiting at nine.
   - Open: a flaw with a fix makes one task for `upkeep`, in apps for practice only so far. The list of the morning is made when somebody opens it, so no message waits at nine. That list in `platform-cli` knows a team by its apps, and Platform and Security have none. So a finding in a base of ours, in a program of ours or in an image that others made is on nobody's list yet.
