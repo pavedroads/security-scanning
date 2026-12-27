@@ -70,7 +70,7 @@ export class Results {
   /** A line about a repository and a key in it, code/payments and "key code/payments …", under the name that it has now. So a new name starts nothing anew. `there`: the repositories that have a line. */
   now = (text: string, there: string[]): string => text.replace(CODE, (_, key: string = "", repository: string) => `${key}code/${calledNow(this.homes, repository, there)}`);
 
-  /** All that Porthos wrote, and nothing that anybody else wrote: also not a person who signed in through our App. */
+  /** All that Porthos wrote, and nothing that anybody else wrote. */
   async read(): Promise<Book> {
     const rows = new Map<number, any>();
     for (let page = 1; ; page++) {
