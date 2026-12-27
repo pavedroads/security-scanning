@@ -35,7 +35,7 @@ test("An image that attacks the scanner", () => {
 });
 
 test("the answer about our code has a form too", () => {
-  const key = { kind: "github-pat", at: "settings.env:1", commit: "a".repeat(40), print: null }, code = (keys: object[], more = {}) => JSON.stringify({ looked: "2026-12-25T06:00:00.000Z", repositories: [{ name: "refunds", part: "ours", looked: true, more: 0, keys }], ...more });
+  const key = { kind: "github-pat", at: "settings.env:1", commit: "a".repeat(40), print: null }, code = (keys: object[], more = {}) => JSON.stringify({ looked: "2026-12-25T06:00:00.000Z", repositories: [{ name: "product-api-refunds", part: "ours", looked: true, more: 0, keys }], ...more });
   assert.equal(readCodeAnswer(code([key]), between).repositories[0]!.keys.length, 1);
   assert.throws(() => readCodeAnswer(code([{ ...key, text: "the key itself" }]), between), /a field too many/);
   assert.throws(() => readCodeAnswer(code([{ ...key, commit: "main" }]), between), /wrong form/);

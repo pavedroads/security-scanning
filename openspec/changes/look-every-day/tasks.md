@@ -2,7 +2,7 @@
 
 ## 1. Try first what nobody has tried
 
-- [ ] 1.1 Start a run through the App `pave`. (The sign-in without a key passed on 25 December for the right file, branch and event, and was refused for any other. Since that day GitHub trusts `look.yml` on `main`, and the App `security-scanning` sits in `security-scanning` and `security-scanning-results` only.) See that the run writes one issue, and that the same workflow on a branch gets no right.
+- [ ] 1.1 Start a run through Pave's App `platform`. (The sign-in without a key passed on 25 December for the right file, branch and event, and was refused for any other. Since that day GitHub trusts `look.yml` on `main`, and the App `security-scanning` sits in `security-scanning` and `security-scanning-results` only.) See that the run writes one issue, and that the same workflow on a branch gets no right.
   - Seen: Pave started the run, it wrote its findings, and a branch got no token (401), also under the same file name. Open: the owner looks through the settings of the App once more.
 - [ ] 1.2 Look at two images on request, a clean one and one with an old flaw. Measure the time: the test passes when each answer is there within 30 minutes. See that nobody can tell the two runs apart from outside.
   - Seen: 5 minutes each, and the two runs are the same line for line. Open: the "ready" itself is public, see Risks in the design.
@@ -39,14 +39,14 @@
 ## 3. Ready
 
 - [x] 3.1 Write what stops a "ready": a flaw past its limit, a key, a base that has ended or left the list, and what Security blocked: an image, a base, a build version. The test plays each one, the day before its limit and the day after, with an exception and without. See that E-12 does not help a second flaw in `payouts`, not even when Pave says so.
-- [ ] 3.2 Let it end. Set the clock of a test 49 hours on, and see that Porthos looks again before anybody can say yes.
+- [ ] 3.2 Let it end. Set the clock of a test 49 hours on, and see that the scanner looks again before anybody can say yes.
   - Seen in a test: after 48 hours it counts no more. Open: Pave asks again by itself.
 - [ ] 3.3 Take it back. In a test, put a flaw of a "ready" image onto the list of flaws in use. See that the next look takes the signature back, and that a yes gives no permit.
-  - Seen at GitHub: the signature is gone after a flaw in use was found. Open: the yes that gives no permit, together with `pave-approval`.
-- [ ] 3.4 Sign in its place with the test keys of two people, together with `security-guardrails/approval`. See that one alone is refused, two without Security too, and also two after a no, which `pave-approval` reads itself in `security-scanning-results`. See that this image is the first one when Porthos is back.
+  - Seen at GitHub: the signature is gone after a flaw in use was found. Open: the yes that gives no permit, together with the approval service.
+- [ ] 3.4 Sign in its place with the test keys of two people, together with `security-guardrails/approval`. See that one alone is refused, two without Security too, and also two after a no, which the approval service reads itself in `security-scanning-results`. See that this image is the first one when the scanner is back.
   - Open: not tried. It takes two people, and there is one real one so far.
-- [ ] 3.5 Write the page "Porthos does not answer". See that Daniel can follow it without asking anybody.
-  - Open: the handbook has a page for whoever reads "not looked". What Security does when Porthos stays silent is not written there yet.
+- [ ] 3.5 Write the page "The scanner does not answer". See that Daniel can follow it without asking anybody.
+  - Open: the handbook has a page for whoever reads "not looked". What Security does when the scanner stays silent is not written there yet.
 
 ## 4. Findings
 

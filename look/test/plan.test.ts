@@ -5,6 +5,7 @@ import { type TestContext, test } from "node:test";
 import { asked, numbersOf, oneImage } from "../../shared/asked.ts";
 import { signersOf } from "../../shared/signers.ts";
 import { folder } from "../../shared/test/folder.ts";
+import { older } from "../../shared/test/older.ts";
 import { everything, jobs, others } from "../plan.ts";
 
 const digest = (letter: string): string => `sha256:${letter.repeat(64)}`;
@@ -14,7 +15,7 @@ function folders(t: TestContext, files: Record<string, string>): Parameters<type
     mkdirSync(dirname(join(at, name)), { recursive: true });
     writeFileSync(join(at, name), text);
   }
-  return { deployments: join(at, "platform-deployments"), clusters: join(at, "platform-clusters"), images: join(at, "platform-images") };
+  return { platformDeployments: join(at, "platform-deployments"), platformClusters: join(at, "platform-clusters"), platformImages: join(at, "platform-images") };
 }
 const cell = (app: string, letter: string): string => `apiVersion: pavedroads.dev/v1\nkind: Cell\napp: ${app}\nversion: v1.0.0\nimage: "${digest(letter)}"\n`;
 
@@ -50,7 +51,7 @@ test("every program of ours in the clusters is on the list, and so is what other
   }), list = everything(here);
   assert.deepEqual(list.map(one => `${one.name} ${one.image[7]}`), ["agents 8", "images/nats f", "look c", "people a", "portal d", "tomorrow e"]);
   assert.equal(signersOf("tomorrow", new Map(), list.at(-1)!.repository)[0]!.repository, "platform-clusters", "a program that nobody has added to our list is known by the tool.yaml that builds it");
-  assert.deepEqual(others(here.clusters, list), [
+  assert.deepEqual(others(here.platformClusters, list), [
     { name: "quay.io/keycloak/keycloak:26", image: digest("b"), files: ["sign-in/20-keycloak.yaml"] },
     { name: "registry.k8s.io/kubectl:v1", image: digest("1"), files: ["stores/images.list"] },
   ]);
@@ -66,7 +67,7 @@ test("A new place in the clusters", t => {
     "platform-clusters/charts/values.yaml": `image: {tag: "v7@${digest("1")}"}\n`,
     "platform-clusters/rules/test/cases.yaml": `image: docker.io/library/played@${digest("2")}\n`, "platform-clusters/README.md": `docker.io/library/told@${digest("3")}\n`,
     "platform-clusters/programs/not-built-yet.yaml": `image: ghcr.io/pavedroads/later@${digest("0")}\nimage: docker.io/library/later@${digest("0")}\n`,
-  }), ours = everything(here), rest = others(here.clusters, ours);
+  }), ours = everything(here), rest = others(here.platformClusters, ours);
   assert.deepEqual(ours.map(one => one.name), ["a-new-name"], "a name of ours that nobody builds is looked at too, and then nobody can prove where it comes from");
   assert.deepEqual(rest.map(one => `${one.name} ${one.image[7]}`), [
     "docker.io/library/debian:trixie-slim b", "docker.io/library/haproxy:3 d", "docker.io/rancher/k3s:v1 4", "ghcr.io/project-zot/zot a", "reg.kyverno.io/kyverno/kyverno:v1.20 f", "unknown.invalid/charts/values.yaml 1",
@@ -98,5 +99,5 @@ test("an app has its own name on the list, also when a file or somebody who asks
     "platform-clusters/programs/one.yaml": `image: ghcr.io/pavedroads/product-api-payments:v1.0.0@${digest("a")}\nimage: store.pavedroads.internal/pavedroads/payments@${digest("a")}\nimage: ghcr.io/pavedroads/product-api-payments@${digest("b")}\nimage: ghcr.io/pavedroads/product-api-pave@${digest("c")}\n`,
   }));
   assert.deepEqual(list.map(one => `${one.name} ${one.image[7]}`), ["payments a", "payments b", "product-api-pave c"], "each image once, and a name that no app can have stays as it is");
-  for (const app of ["payments", "app-api-payments", "product-api-payments"]) assert.deepEqual(oneImage({ app, image: digest("a") }), { name: "payments", image: digest("a") });
+  for (const app of ["product-api-payments", ...older("product-api-payments")]) assert.deepEqual(oneImage({ app, image: digest("a") }), { name: "payments", image: digest("a") });
 });

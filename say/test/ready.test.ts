@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { nothing } from "../../shared/answer.ts";
+import { older } from "../../shared/test/older.ts";
 import { SAID, readSaid } from "../results.ts";
 import { BASE, World, answer, digest, flaw, key, lists } from "./play.ts";
 
 const image = digest("a");
-/** What Porthos says about one image of `payouts` in a new world. */
+/** What the scanner says about one image of `payouts` in a new world. */
 const says = async (change: Parameters<typeof answer>[2], day?: string, ours = lists()): Promise<string> => {
   const world = new World();
   world.lists = ours;
@@ -106,7 +107,7 @@ test("An ordinary morning", async () => {
   const said = await world.say([answer("refunds", image), answer("ledger", digest("b"))], undefined, { whole: true });
   assert.deepEqual(said.map(one => one.answer), ["ready", "ready"]);
   assert.equal(world.signatures.size, 0, "the daily look signs nothing");
-  assert.match(world.github.issues.find(one => one.title === "What Porthos said last")!.body, /refunds@aaaaaaaaaaaa` \| ready/);
+  assert.match(world.github.issues.find(one => one.title === "What the scanner said last")!.body, /refunds@aaaaaaaaaaaa` \| ready/);
 });
 
 test("The list of flaws does not come", async () => {
@@ -146,7 +147,7 @@ test("a new ready is written down before the older one goes", async () => {
   assert.equal(readSaid(world.github.issues.find(issue => issue.title === SAID)!.body)["payments@aaaaaaaaaaaa"]!.ready, 2);
 });
 
-test("when it can't sign, Porthos says not looked, and the older ready counts until its end", async () => {
+test("when it can't sign, the scanner says not looked, and the older ready counts until its end", async () => {
   const world = new World(), one = answer("payments", image);
   await world.say([one], "2026-12-24");
   world.down = true;
@@ -175,8 +176,8 @@ test("the daily round takes back the ready of an image that has left everything 
 });
 
 test("Where the image lies", async () => {
-  const world = new World();
-  await world.say([answer("payments", digest("1"), { under: "payments" }), answer("payments", digest("2"), { under: "app-api-payments" }), answer("payments", digest("3"), { under: "product-api-payments" })]);
-  assert.deepEqual([...world.signatures.values()].map(one => (one as unknown as { name: string }).name), ["ghcr.io/pavedroads/payments", "ghcr.io/pavedroads/app-api-payments", "ghcr.io/pavedroads/product-api-payments"]);
+  const world = new World(), names = ["product-api-payments", ...older("product-api-payments")];
+  await world.say(names.map((under, n) => answer("payments", digest(`${n + 1}`), { under })));
+  assert.deepEqual([...world.signatures.values()].map(one => (one as unknown as { name: string }).name), names.map(name => `ghcr.io/pavedroads/${name}`));
   assert.deepEqual(Object.keys(readSaid(world.github.issues.find(issue => issue.title === SAID)!.body)), ["payments@111111111111", "payments@222222222222", "payments@333333333333"], "in our book an app has its own name");
 });

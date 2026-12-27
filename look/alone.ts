@@ -23,7 +23,7 @@ export const added = (now: Flaw[], before: Flaw[]): Flaw[] => now.filter(flaw =>
 async function alone(work: string, lists: string, image: string, before?: string): Promise<number> {
   const inUse = await flawsInUse();
   await fetchLists(lists).catch(() => { throw new Error("the list of flaws does not come"); });
-  if (!await scannersWork(join(work, "test"), lists).catch(() => false)) throw new Error("the scanners miss what stands in our test image");
+  if (!await scannersWork(join(work, "test"), lists).catch(() => false)) throw new Error("the scanner misses what stands in our test image");
   const look = async (which: string, folder: string): Promise<Seen> => {
     const seen = await see(placeOf(which), join(work, folder), lists, inUse, async () => []);
     if (typeof seen === "string") throw new Error(`${which} (${seen})`);
@@ -38,9 +38,9 @@ async function alone(work: string, lists: string, image: string, before?: string
 }
 
 if (import.meta.main) {
-  const [image, before] = process.argv.slice(2), work = mkdtempSync(join(tmpdir(), "porthos-alone-")), lists = join(work, "lists");
+  const [image, before] = process.argv.slice(2), work = mkdtempSync(join(tmpdir(), "scanner-alone-")), lists = join(work, "lists");
   mkdirSync(lists);
-  chmodSync(lists, 0o777); // the scanner writes here, and in its container it is nobody
+  chmodSync(lists, 0o777); // Grype writes here, and in its container it is nobody
   try {
     if (!image) throw new Error("no image was named");
     process.exitCode = await alone(work, lists, image, before);

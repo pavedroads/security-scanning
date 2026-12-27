@@ -29,7 +29,7 @@ test("An image that nobody can read", async t => {
   assert.deepEqual(why(await lookAtOthers(all, folder(t), "lists", new Set(), Date.now() - 1, play({}))), ["broken", "broken", "broken"], "when the time is over, nothing counts as looked at");
 });
 
-test("An image that nobody can read: the scanner is silent, and that is not the same as clean", async () => {
+test("An image that nobody can read: Grype is silent, and that is not the same as clean", async () => {
   const asked: string[] = [], built = (hours: number) => ({ descriptor: { db: { status: { built: new Date(Date.now() - hours * 3_600_000).toISOString() } } } });
   const see = (report: object | string, parts: object = {}, fetched = true) => lookAtOne(all[0]!, "folder", "lists", new Set(["CVE-2026-1234"]), {
     bring: async (repository, digest, _, registry) => { asked.push(`${registry} ${repository} ${digest === image}`); if (!fetched) throw new Error("503"); return { layers: [], files: [], config: {} }; },
@@ -37,7 +37,7 @@ test("An image that nobody can read: the scanner is silent, and that is not the 
   });
   const clean = { matches: [], ...built(5) }, match = { vulnerability: { id: "CVE-2026-1234", severity: "Low", fix: { state: "fixed", versions: ["1.26.12", "1.27.5"] } }, artifact: { name: "stdlib", version: "go1.27.4" } };
   assert.equal((await see(clean)).why, "cannot-read", "no flaw, and no package either");
-  assert.equal((await see(clean, { components: [{ type: "file" }] })).why, "cannot-read", "one file without a name is nothing that the scanner knows");
+  assert.equal((await see(clean, { components: [{ type: "file" }] })).why, "cannot-read", "one file without a name is nothing that Grype knows");
   assert.equal((await see(clean, { components: [{ type: "library" }] })).state, "looked");
   assert.equal((await see("broken off")).why, "cannot-read");
   assert.equal((await see({ matches: [match], ...built(72) })).why, "list-too-old");

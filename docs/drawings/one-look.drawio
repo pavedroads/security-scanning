@@ -1,5 +1,5 @@
 <mxfile host="app.diagrams.net" type="device">
- <diagram id="one-look" name="How Porthos looks at an image">
+ <diagram id="one-look" name="How our scanner looks at an image">
   <mxGraphModel dx="1200" dy="888" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="888" background="#FFFFFF" math="0" shadow="0">
    <root>
     <object label="" icons="Lucide, https://lucide.dev/license (ISC, Copyright (c) Lucide Icons and Contributors, and for some icons MIT, Copyright (c) 2013-present Cole Bemis)" id="0">
@@ -12,8 +12,8 @@
     <mxCell id="bar" value="" style="rounded=1;absoluteArcSize=1;arcSize=6;fillColor=#6B52B0;strokeColor=none;" vertex="1" parent="1">
      <mxGeometry x="40" y="30" width="8" height="40" as="geometry" />
     </mxCell>
-    <mxCell id="title" value="How Porthos looks at an image" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=30;fontColor=#172235;fontStyle=1;" vertex="1" parent="1">
-     <mxGeometry x="62" y="26" width="457.104" height="48" as="geometry" />
+    <mxCell id="title" value="How our scanner looks at an image" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=30;fontColor=#172235;fontStyle=1;" vertex="1" parent="1">
+     <mxGeometry x="62" y="26" width="515.498" height="48" as="geometry" />
     </mxCell>
     <mxCell id="view" value="SECURITY-SCANNING · SOLUTION ARCHITECTURE" style="text;html=1;whiteSpace=wrap;align=right;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=17;fontColor=#6B7886;fontStyle=1;" vertex="1" parent="1">
      <mxGeometry x="729.5" y="26" width="430.5" height="48" as="geometry" />
@@ -36,9 +36,9 @@
       <mxGeometry x="342" y="44" width="136" height="82" as="geometry" />
      </mxCell>
     </UserObject>
-    <UserObject label="&lt;b style=&quot;font-size:19px;color:#4B3785;font-family:Courier New&quot;&gt;pave-approval&lt;/b&gt;&lt;br&gt;checks both before a person says yes" link="https://github.com/pavedroads/security-guardrails/tree/main/approval" id="pave-approval">
+    <UserObject label="&lt;b style=&quot;font-size:19px;color:#4B3785&quot;&gt;Approval service&lt;/b&gt;&lt;br&gt;checks both before a person says yes" link="https://github.com/pavedroads/security-guardrails/tree/main/approval" id="approval">
      <mxCell style="rounded=1;absoluteArcSize=1;arcSize=14;html=1;whiteSpace=wrap;fillColor=#F2EEFB;strokeColor=#B0A0DC;strokeWidth=2;align=left;verticalAlign=middle;spacing=10;spacingLeft=4;spacingRight=0;fontFamily=Helvetica;fontSize=17;fontColor=#594C80;fontStyle=0;" vertex="1" parent="1">
-      <mxGeometry x="984" y="128" width="176" height="84" as="geometry" />
+      <mxGeometry x="980" y="128" width="180" height="84" as="geometry" />
      </mxCell>
     </UserObject>
     <UserObject label="look.yml&amp;nbsp; &lt;span style=&quot;font-weight:normal;font-family:Helvetica;font-size:17px;color:#4A5868&quot;&gt;one run at GitHub, each job on a machine of its own&lt;/span&gt;" link="https://github.com/pavedroads/security-scanning/blob/main/.github/workflows/look.yml" covers=".github/workflows/look.yml" id="run">
@@ -148,7 +148,7 @@
       <mxPoint x="0" y="0" as="offset" />
      </mxGeometry>
     </mxCell>
-    <mxCell id="pave-approval-to-out" value="&lt;span style=&quot;background-color:#172235;color:#FFFFFF;border-radius:11px;padding:1px 7px&quot;&gt;6&lt;/span&gt;&amp;nbsp;reads" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=14;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=12;strokeColor=#5B6B80;strokeWidth=2.5;endArrow=block;endFill=1;endSize=6;startArrow=none;startFill=1;startSize=6;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=17;fontStyle=1;fontColor=#4A5868;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="pave-approval" target="out">
+    <mxCell id="approval-to-out" value="&lt;span style=&quot;background-color:#172235;color:#FFFFFF;border-radius:11px;padding:1px 7px&quot;&gt;6&lt;/span&gt;&amp;nbsp;reads" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=14;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=12;strokeColor=#5B6B80;strokeWidth=2.5;endArrow=block;endFill=1;endSize=6;startArrow=none;startFill=1;startSize=6;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=17;fontStyle=1;fontColor=#4A5868;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="approval" target="out">
      <mxGeometry relative="1" as="geometry" x="0" y="0">
       <mxPoint x="0" y="0" as="offset" />
      </mxGeometry>

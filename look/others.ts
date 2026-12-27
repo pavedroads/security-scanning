@@ -8,7 +8,7 @@ import { bring } from "./image.ts";
 import { flawsOf, partsOf } from "./open.ts";
 import { type FlawReport, type PartReport, flawsIn, listIs, partsIn } from "./short.ts";
 
-/** Go names a commit without a version v0.0.0 and the day of the commit, and the scanner takes that for older than every version. A fix from before that day is in it already. */
+/** Go names a commit without a version v0.0.0 and the day of the commit, and Grype takes that for older than every version. A fix from before that day is in it already. */
 export function isInAlready({ version, since }: Pick<Flaw, "version" | "since">): boolean {
   const day = version.match(/^v\d+\.\d+\.\d+-(?:[\w.]+\.)?(\d{8})\d{6}-[0-9a-f]{12}$/)?.[1];
   return day !== undefined && since !== null && since.replaceAll("-", "") < day;
@@ -24,7 +24,7 @@ export async function lookAtOne({ name, image }: Asked, folder: string, lists: s
   try {
     const report = JSON.parse(await tools.flawsOf(folder, lists)) as FlawReport, old = listIs(report, new Date());
     if (old) return no(old);
-    // Without one flaw we ask what the scanner could read at all. "Nothing known" and "nothing readable" look the same to it.
+    // Without one flaw we ask what Grype could read at all. "Nothing known" and "nothing readable" look the same to it.
     if (report.matches.length === 0 && partsIn(JSON.parse(await tools.partsOf(folder, lists)) as PartReport) === 0) return no("cannot-read");
     const { flaws, more } = flawsIn(report, new Set(), inUse);
     return { ...nothing(who, "looked", null), flaws: flaws.filter(flaw => !isInAlready(flaw)), more };

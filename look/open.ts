@@ -35,12 +35,12 @@ export const inside = (image: string, folders: Record<string, string>, args: str
 /** The newest list of flaws. This container has a network, and it never sees an image. It sorts some gigabytes: in memory at GitHub, and on the disk on a computer that you share, which takes longer. */
 export const fetchLists = (lists: string): Promise<string> => run("docker", inside(GRYPE, { [lists]: "/lists:rw" }, ["db", "update", "--quiet"], ["--network", "bridge", ...(process.env["LOOK_GB"] ? ["--env", "SQLITE_TMPDIR=/lists"] : [])]), 15);
 
-/** The scanner writes its list as nobody, so whoever started it can't delete it. This empties the folder the same way. For a computer that stays: GitHub throws its machine away. */
+/** Grype writes its list as nobody, so whoever started it can't delete it. This empties the folder the same way. For a computer that stays: GitHub throws its machine away. */
 export const emptyLists = (lists: string): Promise<string> => run("docker", inside(TRIVY, { [lists]: "/lists:rw" }, ["/lists", "-mindepth", "1", "-delete"], ["--network", "none", "--entrypoint", "find"]), 5);
 
 export const flawsOf = (image: string, lists: string): Promise<string> => run("docker", inside(GRYPE, { [image]: "/image:ro", [lists]: "/lists:ro" }, ["oci-dir:/image", "--output", "json", "--quiet"]), 15);
 
-/** Everything that the scanner for flaws can read in an image. */
+/** Everything that Grype can read in an image. */
 export const partsOf = (image: string, lists: string): Promise<string> => run("docker", inside(GRYPE, { [image]: "/image:ro", [lists]: "/lists:ro" }, ["oci-dir:/image", "--output", "cyclonedx-json", "--quiet"]), 15);
 
 const EVERYWHERE = { [fileURLToPath(new URL("keys.yaml", import.meta.url))]: "/keys.yaml:ro" };

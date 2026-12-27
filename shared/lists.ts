@@ -55,10 +55,10 @@ function readRules(folder: string): Pick<Lists, "rules" | "days"> {
   return { rules, days };
 }
 
-/** `guardrails`, `images` and `org` are folders with `security-guardrails`, `platform-images` and `company-org` as they stand on main. */
-export function readLists(guardrails: string, images: string, org: string): Lists {
-  const cards = new Map(files(images).map(file => {
-    const text = readFileSync(join(images, file), "utf8");
+/** Three folders: `security-guardrails`, `platform-images` and `company-org` as they stand on main. */
+export function readLists(securityGuardrails: string, platformImages: string, companyOrg: string): Lists {
+  const cards = new Map(files(platformImages).map(file => {
+    const text = readFileSync(join(platformImages, file), "utf8");
     if (field(text, "kind") !== "Image") return undefined;
     const card = { name: need(text, "name", file), use: need(text, "use", file), ends: need(text, "ends", file) };
     if (!/^\d{4}-\d\d$/.test(card.ends)) throw new Error(`${file}: "ends" is not a month`);
@@ -66,15 +66,15 @@ export function readLists(guardrails: string, images: string, org: string): List
   }).filter(card => card !== undefined));
   if (cards.size === 0) throw new Error("platform-images: not one card");
   return {
-    versions: readVersions(readFileSync(join(guardrails, "build-versions.yaml"), "utf8")),
-    blocked: readBlocked(readFileSync(join(guardrails, "blocked.yaml"), "utf8")),
-    ...readRules(join(guardrails, "rules")),
-    exceptions: files(join(guardrails, "exceptions")).map(file => {
-      const text = readFileSync(join(guardrails, "exceptions", file), "utf8");
+    versions: readVersions(readFileSync(join(securityGuardrails, "build-versions.yaml"), "utf8")),
+    blocked: readBlocked(readFileSync(join(securityGuardrails, "blocked.yaml"), "utf8")),
+    ...readRules(join(securityGuardrails, "rules")),
+    exceptions: files(join(securityGuardrails, "exceptions")).map(file => {
+      const text = readFileSync(join(securityGuardrails, "exceptions", file), "utf8");
       const image = field(text, "image");
       return { rule: need(text, "rule", file), app: need(text, "app", file), ends: need(text, "ends", file), record: need(text, "record", file), ...(image ? { image } : {}) };
     }),
     cards,
-    homes: readHomes(readFileSync(join(org, "repositories.yaml"), "utf8")),
+    homes: readHomes(readFileSync(join(companyOrg, "repositories.yaml"), "utf8")),
   };
 }

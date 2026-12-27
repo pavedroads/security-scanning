@@ -12,6 +12,6 @@ test("a fix is the first version after what is there, and never an older one", (
   assert.equal(nextOf("go1.27.4", ["1.26.12", "1.27.5"]), "1.27.5");
   assert.equal(nextOf("go1.26.4", ["1.26.12", "1.27.5"]), "1.26.12");
   assert.equal(nextOf("26.15.0", ["22.24.0", "24.24.0", "26.16.0"]), "26.16.0");
-  assert.equal(nextOf("unknown", ["1.0.0"]), "1.0.0", "when nobody can compare, the scanner's own word counts");
+  assert.equal(nextOf("unknown", ["1.0.0"]), "1.0.0", "when nobody can compare, Grype's own word counts");
   assert.equal(nextOf("1.0.0", []), undefined);
 });

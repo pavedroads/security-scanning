@@ -1,5 +1,5 @@
 // Which names in our registry are what, and whose signature each one needs.
-import { buildHome, namesOf } from "@pavedroads/specs/words";
+import { buildHome, namesOf } from "@pavedroads/company-specs/words";
 import type { Homes } from "./apps.ts";
 import { BUILD_RECORD, COPY, ORGANISATION, PARTS_LIST, isName } from "./names.ts";
 
@@ -7,7 +7,7 @@ import { BUILD_RECORD, COPY, ORGANISATION, PARTS_LIST, isName } from "./names.ts
 export const PROGRAMS: Record<string, string> = {
   pave: "platform-cli", portal: "platform-cli",
   people: "platform-clusters", letterbox: "platform-clusters", outward: "platform-clusters", look: "platform-clusters", "by-hand": "platform-clusters", "staff-door": "platform-clusters",
-  "pave-approval": "security-guardrails",
+  approval: "security-guardrails",
   agents: "platform-agents",
 };
 
@@ -19,7 +19,7 @@ export type Signer = { kind: Kind; repository: string; file: string; types: stri
 export function signersOf(name: string, homes: Homes, repository?: string): Signer[] {
   if (!isName(name)) return [];
   if (name.startsWith("images/")) return [{ kind: "copy", repository: "platform-images", file: "copy.yml", types: [COPY], under: name }];
-  if (name === "porthos-test") return [{ kind: "test", repository: "security-scanning", file: "test-images.yml", types: [BUILD_RECORD], under: name }];
+  if (name === "scanner-test") return [{ kind: "test", repository: "security-scanning", file: "test-images.yml", types: [BUILD_RECORD], under: name }];
   const program = Object.hasOwn(PROGRAMS, name) ? PROGRAMS[name] : repository;
   if (program) return [{ kind: "program", repository: program, file: "tool.yml", types: [BUILD_RECORD, PARTS_LIST], under: name }];
   const home = homes.get(name);
