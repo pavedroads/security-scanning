@@ -5,7 +5,7 @@ import { test } from "node:test";
 import { cpSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { wrongWith } from "@pavedroads/specs/evidence";
-import { appRepository, handbook, ourThings, plain, programs, site, statements, tools } from "@pavedroads/specs/words";
+import { appRepository, handbook, ourThings, plain, programs, robots, site, statements, tools } from "@pavedroads/specs/words";
 import { World, answer, digest, flaw } from "../../say/test/play.ts";
 import { readHomes } from "../apps.ts";
 import { HANDBOOK, handbookIn } from "../handbook.ts";
@@ -97,4 +97,5 @@ test("nothing runs in our jobs but our own code and the words of the contract", 
   const fetched = [...read(".github/workflows/look.yml").matchAll(/repository: pavedroads\/company-specs, ref: (\S+), path: (\S+),/g)].map(([, ref, path]) => `${path} ${ref}`);
   assert.deepEqual(fetched, [...Array(3).fill(`node_modules/@pavedroads/specs ${commit}`), "company-specs main"], "the workflow takes the commit that package.json names, and reads only one word of the newest one");
   assert.doesNotMatch(read(".github/workflows/look.yml"), /npm (ci|install)|npx/);
+  assert.deepEqual(read(".github/workflows/look.yml").match(/sender\.\S+( == \S+)?/g), [`sender.id == ${robots.pave})`], "only Pave starts a look, and a workflow has to know it by the same number as our programs");
 });

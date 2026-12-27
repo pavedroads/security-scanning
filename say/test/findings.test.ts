@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { robots } from "@pavedroads/specs/words";
 import { CHANGED, readFinding } from "../findings.ts";
 import { Results, SAID, readSaid } from "../results.ts";
 import { World, answer, code, digest, flaw, key, lists, older } from "./play.ts";
+import { US } from "./stand-in-github.ts";
 
 const apps = ["refunds", "payments", "ledger", "payouts", "merchant-app"], images = ["a", "b", "c", "d", "e"].map(digest);
 const five = (change = {}) => apps.map((app, n) => answer(app, images[n]!, { flaws: [flaw(change)] }));
@@ -178,11 +180,11 @@ test("only what Porthos wrote is believed", async () => {
   await world.say([answer("refunds", images[0]!, { flaws: [flaw()] })], "2026-12-24");
   const real = world.findings()[0]!;
   world.github.issues.length = 0;
-  world.github.open(real.title, real.body, ["finding"], "somebody", "User");
-  world.github.open(real.title, real.body, ["finding"], "pavedroads-pave[bot]", "Bot");
+  const others = [{ login: "somebody", id: 4711, type: "User" }, { login: "pavedroads-pave[bot]", id: robots.pave, type: "Bot" }, { ...US, id: 4712 }, { login: US.login, type: "Bot" }]; // the last two only have its name
+  for (const other of others) world.github.open(real.title, real.body, ["finding"], other);
   await world.say([answer("refunds", images[0]!, { flaws: [flaw()] })]);
-  assert.equal(world.findings().filter(one => one.user.login === "pavedroads-porthos[bot]").length, 1, "Porthos writes its own");
-  assert.ok(world.github.issues.slice(0, 2).every(one => one.state === "open"), "and leaves what others wrote alone");
+  assert.equal(world.findings().filter(one => one.user.id === US.id).length, 1, "Porthos writes its own");
+  assert.ok(world.github.issues.slice(0, others.length).every(one => one.state === "open"), "and leaves what others wrote alone");
 });
 
 test("a finding that was written twice is one again after the next look", async () => {
@@ -310,7 +312,7 @@ test("two makers mend one flaw on two days, and each image has the days of its o
 });
 
 test("a run that lost the pen stops writing, and leaves the pen of the next one alone", async () => {
-  const world = new World(), run = (name: string): Results => new Results(world.github.call, undefined, undefined, 1, name), first = run("1"), second = run("2");
+  const world = new World(), run = (name: string): Results => new Results(world.github.call, undefined, 1, name), first = run("1"), second = run("2");
   await assert.rejects(first.alone(async () => {
     world.github.labels.set("busy", `${new Date(Date.now() - 11 * 60_000).toISOString()} 1`); // GitHub let us wait for eleven minutes
     await second.alone(async () => {

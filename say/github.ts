@@ -1,7 +1,7 @@
-// GitHub, as the App porthos. It has no key: GitHub gives it a token for an hour because this run is look.yml on main, and for no other reason.
+// GitHub, as the App security-scanning. It has no key: GitHub gives it a token for an hour because this run is look.yml on main, and for no other reason.
 import { setTimeout as sleep } from "node:timers/promises";
 
-export const CLIENT = "Iv23liVeXX9GdJ72gkg1"; // the App pavedroads-porthos. Everybody may know this number
+export const CLIENT = "Iv23liVeXX9GdJ72gkg1"; // the App pavedroads-security-scanning. Everybody may know this number
 
 export type Call = (method: string, path: string, body?: object) => Promise<{ status: number; json: any }>;
 
@@ -47,8 +47,8 @@ export async function runPass(audience: string): Promise<string> {
 export async function appToken(): Promise<string> {
   const ask = caller(await runPass("https://github.com/login/oauth"));
   const there = await ask("GET", `/repos/pavedroads/security-scanning-results/installation?client_id=${CLIENT}`);
-  if (there.status !== 200) throw new Error(`GitHub does not take this run for the App porthos: ${there.status}`);
+  if (there.status !== 200) throw new Error(`GitHub does not take this run for the App security-scanning: ${there.status}`);
   const made = await ask("POST", `/app/installations/${there.json.id}/access_tokens?client_id=${CLIENT}`, { repositories: ["security-scanning", "security-scanning-results"], permissions: { issues: "write", attestations: "write" } });
-  if (made.status !== 201) throw new Error(`GitHub gives no token for the App porthos: ${made.status}`);
+  if (made.status !== 201) throw new Error(`GitHub gives no token for the App security-scanning: ${made.status}`);
   return made.json.token as string;
 }

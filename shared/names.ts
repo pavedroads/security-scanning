@@ -5,10 +5,6 @@ export const NUMBER = "372887418";
 export const REGISTRY = "ghcr.io/pavedroads";
 export const HERE = "pavedroads/security-scanning";
 export const RESULTS = "pavedroads/security-scanning-results";
-/** What Porthos signs in as, and the only one whose findings count. */
-export const US = "pavedroads-porthos[bot]";
-/** The only one who may start a look. */
-export const PAVE = "pavedroads-pave[bot]";
 
 export const BUILD_RECORD = "https://slsa.dev/provenance/v1";
 export const PARTS_LIST = "https://spdx.dev/Document/v2.3";

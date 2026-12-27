@@ -45,7 +45,7 @@ export class World {
 
   async say(answers: Answer[], day = "2026-12-25", more: { files?: Record<string, string[]>; whole?: boolean; code?: CodeAnswer | "missing"; exception?: { record: string; finding: number } } = {}): Promise<Said[]> {
     return sayAll(answers.map(one => ({ ...one, looked: `${day}T06:00:00.000Z` })), {
-      lists: this.lists, now: new Date(`${day}T06:05:00Z`), ...more, code: more.code === "missing" ? undefined : { ...more.code ?? code(), looked: `${day}T06:00:00.000Z` }, whole: more.whole ? { at: `${day}T05:00:00.000Z` } : undefined, results: Object.assign(new Results(this.github.call, undefined, undefined, 1), { handbook: this.handbook, homes: this.lists.homes }),
+      lists: this.lists, now: new Date(`${day}T06:05:00Z`), ...more, code: more.code === "missing" ? undefined : { ...more.code ?? code(), looked: `${day}T06:00:00.000Z` }, whole: more.whole ? { at: `${day}T05:00:00.000Z` } : undefined, results: Object.assign(new Results(this.github.call, undefined, 1), { handbook: this.handbook, homes: this.lists.homes }),
       signer: {
         sign: async statement => { if (this.down) throw new Error("the signing service answers 503"); this.signatures.set(this.next, statement); return this.next++; },
         takeBack: async number => { if (this.stuck) throw new Error("GitHub does not take it back"); this.signatures.delete(number); this.taken.push(number); },

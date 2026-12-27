@@ -2,7 +2,7 @@
 
 ## 1. Try first what nobody has tried
 
-- [ ] 1.1 Start a run through the App `pave`. (The sign-in without a key passed on 25 December for the right file, branch and event, and was refused for any other. Since that day GitHub trusts `look.yml` on `main`, and the App `porthos` sits in `security-scanning` and `security-scanning-results` only.) See that the run writes one issue, and that the same workflow on a branch gets no right.
+- [ ] 1.1 Start a run through the App `pave`. (The sign-in without a key passed on 25 December for the right file, branch and event, and was refused for any other. Since that day GitHub trusts `look.yml` on `main`, and the App `security-scanning` sits in `security-scanning` and `security-scanning-results` only.) See that the run writes one issue, and that the same workflow on a branch gets no right.
   - Seen: Pave started the run, it wrote its findings, and a branch got no token (401), also under the same file name. Open: the owner looks through the settings of the App once more.
 - [ ] 1.2 Look at two images on request, a clean one and one with an old flaw. Measure the time: the test passes when each answer is there within 30 minutes. See that nobody can tell the two runs apart from outside.
   - Seen: 5 minutes each, and the two runs are the same line for line. Open: the "ready" itself is public, see Risks in the design.

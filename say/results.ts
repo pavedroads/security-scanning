@@ -1,9 +1,10 @@
 // security-scanning-results, the one private repository: a finding is an issue there, and one more issue says what Porthos said last about each image.
 import { randomUUID } from "node:crypto";
 import { setTimeout as sleep } from "node:timers/promises";
+import { isRobot } from "@pavedroads/specs/words";
 import { type Homes, calledNow } from "../shared/apps.ts";
 import { HANDBOOK } from "../shared/handbook.ts";
-import { RESULTS, US } from "../shared/names.ts";
+import { RESULTS } from "../shared/names.ts";
 import { type Finding, type Issue, bodyOf, isOver, labelsOf, readFinding, titleOf } from "./findings.ts";
 import type { Call } from "./github.ts";
 
@@ -19,7 +20,6 @@ const ROOM = 65_000; // GitHub takes 65,536 letters in one issue
 export class Results {
   readonly call: Call;
   readonly at: string;
-  readonly by: string;
   readonly wait: number;
   /** Whose pen it is: the number of this run. */
   readonly run: string;
@@ -29,7 +29,7 @@ export class Results {
   homes: Homes = new Map();
   /** Since when we have the pen, or when we said last that we still need it. */
   held = 0;
-  constructor(call: Call, at = RESULTS, by = US, wait = 3_000, run = process.env["GITHUB_RUN_ID"] ?? randomUUID()) { this.call = call; this.at = `/repos/${at}`; this.by = by; this.wait = wait; this.run = run; }
+  constructor(call: Call, at = RESULTS, wait = 3_000, run = process.env["GITHUB_RUN_ID"] ?? randomUUID()) { this.call = call; this.at = `/repos/${at}`; this.wait = wait; this.run = run; }
 
   async ask(method: string, path: string, body?: object, fine: number[] = [200, 201, 204]): Promise<{ status: number; json: any }> {
     const answer = await this.call(method, `${this.at}${path}`, body);
@@ -86,7 +86,7 @@ export class Results {
       if (one.status === 200) rows.set(number, one.json);
       else if (one.status === 404 && number > highest) break;
     }
-    const issues: Issue[] = [...rows.values()].sort((a, b) => a.number - b.number).filter(one => one.user?.login === this.by && !one.pull_request)
+    const issues: Issue[] = [...rows.values()].sort((a, b) => a.number - b.number).filter(one => isRobot(one.user, "security-scanning") && !one.pull_request)
       .map(one => ({ number: one.number, open: one.state === "open", title: one.title, body: one.body ?? "", labels: one.labels.map((label: any) => label.name).sort() }));
     const book: Book = { findings: new Map(), said: {}, saidIn: undefined }, isSaid = (issue: Issue): boolean => issue.labels.includes("answers") || issue.title === SAID;
     const there = issues.filter(issue => issue.open && isSaid(issue)).flatMap(issue => Object.keys(readSaid(issue.body))).flatMap(place => place.match(CODE)?.[2] ?? []);
