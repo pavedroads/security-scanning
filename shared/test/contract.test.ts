@@ -38,6 +38,7 @@ test("the names of the statements are those of the contract", () => {
   for (const name of ours) assert.notEqual(signersOf(name, homes)[0]?.kind, "app", `${name} is no app`);
   assert.deepEqual(Object.keys(PROGRAMS).filter(name => !(ours as string[]).includes(name)), [], "the contract keeps the name of each program free");
   assert.deepEqual(Object.values(PROGRAMS).filter(repository => !(tools as readonly string[]).includes(repository)), [], "and a tool of ours builds each of them");
+  assert.deepEqual(programs.filter(name => !signersOf(name, new Map()).length), [], "and the other way round: for each program of the contract we know who signs it, also when Pave asks for one image by its name alone");
 });
 
 test("a finding leads to the page of the handbook that opens today, and nobody has to think of the scanner when it moves", async t => {
