@@ -60,11 +60,11 @@ test("a finding leads to the page of the handbook that opens today, and nobody h
 });
 
 test("our readers read the lists of the example company", t => {
-  const company = fileURLToPath(new URL("company", import.meta.resolve("@pavedroads/company-specs/package.json"))), guardrails = join(folder(t), "security-guardrails");
-  cpSync(join(company, "security-guardrails"), guardrails, { recursive: true });
-  const card = readFileSync(join(guardrails, "rules/sec-04.yaml"), "utf8");
-  for (let n = 1; n <= 10; n++) if (![3, 4].includes(n)) writeFileSync(join(guardrails, `rules/sec-${String(n).padStart(2, "0")}.yaml`), card.replace("name: sec-04", `name: sec-${String(n).padStart(2, "0")}`).replace(/^limits:.*\n/m, ""));
-  const lists = readLists(guardrails, join(company, "platform-images"), join(company, "company-org"));
+  const company = fileURLToPath(new URL("company", import.meta.resolve("@pavedroads/company-specs/package.json"))), securityGuardrails = join(folder(t), "security-guardrails");
+  cpSync(join(company, "security-guardrails"), securityGuardrails, { recursive: true });
+  const card = readFileSync(join(securityGuardrails, "rules/sec-04.yaml"), "utf8");
+  for (let n = 1; n <= 10; n++) if (![3, 4].includes(n)) writeFileSync(join(securityGuardrails, `rules/sec-${String(n).padStart(2, "0")}.yaml`), card.replace("name: sec-04", `name: sec-${String(n).padStart(2, "0")}`).replace(/^limits:.*\n/m, ""));
+  const lists = readLists(securityGuardrails, join(company, "platform-images"), join(company, "company-org"));
   assert.deepEqual(lists.versions, { app: ["v1.0.0"], tool: ["v1.0.0"] });
   assert.deepEqual(lists.blocked, ["sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"]);
   assert.deepEqual(lists.days, { serious: 14, attacked: 0 });
