@@ -67,7 +67,7 @@ export class Results {
     try { return await work(); } finally { if ((await this.pen())?.run === this.run) await this.ask("DELETE", `/labels/${BUSY}`, undefined, [204, 404]); }
   }
 
-  /** A line about a repository and a key in it, code/payments and "key code/payments …", under the name that it has now. So a new name starts nothing anew. `there`: the repositories that have a line. */
+  /** A line about a repository and a key in it, code/product-api-payments and "key code/product-api-payments …", under the name that it has now. So a new name starts nothing anew. `there`: the repositories that have a line. */
   now = (text: string, there: string[]): string => text.replace(CODE, (_, key: string = "", repository: string) => `${key}code/${calledNow(this.homes, repository, there)}`);
 
   /** All that the scanner wrote, and nothing that anybody else wrote. */

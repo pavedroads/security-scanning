@@ -136,7 +136,7 @@ test("when GitHub, the registry or the keys can't be reached, nobody has looked,
   const server = createServer((_, response) => { asked++; response.writeHead(status).end(body); });
   await new Promise<void>(done => { server.listen(0, "127.0.0.1", done); });
   t.after(() => server.close());
-  const address = `http://127.0.0.1:${(server.address() as AddressInfo).port}`, ask = (api = address): Promise<object[]> => statementsAt("refunds", image, "x", api, 1);
+  const address = `http://127.0.0.1:${(server.address() as AddressInfo).port}`, ask = (api = address): Promise<object[]> => statementsAt("product-api-refunds", image, "x", api, 1);
   await assert.rejects(ask(), /does not say/);
   assert.equal(asked, 3, "it asks three times");
   await assert.rejects(ask("http://127.0.0.1:1"), /does not say/);
@@ -150,7 +150,7 @@ test("when GitHub, the registry or the keys can't be reached, nobody has looked,
   assert.deepEqual(await ask(), []);
   [status, body] = [200, '{"attestations":[{"bundle":{"a":1}}]}'];
   assert.deepEqual(await ask(), [{ a: 1 }]);
-  const number = (): Promise<string | undefined> => numberAt("refunds", address, 1);
+  const number = (): Promise<string | undefined> => numberAt("product-api-refunds", address, 1);
   await assert.rejects(number(), /does not say/, "an answer without a number");
   body = '{"id":7}';
   assert.equal(await number(), "7");

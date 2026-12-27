@@ -90,8 +90,8 @@ async function lookedToday(): Promise<boolean> {
 }
 
 if (import.meta.main) {
-  const one = oneImage(readEvent()), done = !one && process.env["GITHUB_EVENT_NAME"] === "schedule" && await lookedToday(), clusters = "platform-clusters";
-  const ours = one || done ? [] : everything({ platformDeployments: "platform-deployments", platformClusters: clusters, platformImages: "platform-images" }), rest = one || done ? [] : others(clusters, ours), names = (list: Asked[]): string => list.map(each => `${each.name}@${each.image}`).join("\n");
+  const one = oneImage(readEvent()), done = !one && process.env["GITHUB_EVENT_NAME"] === "schedule" && await lookedToday(), platformClusters = "platform-clusters";
+  const ours = one || done ? [] : everything({ platformDeployments: "platform-deployments", platformClusters, platformImages: "platform-images" }), rest = one || done ? [] : others(platformClusters, ours), names = (list: Asked[]): string => list.map(each => `${each.name}@${each.image}`).join("\n");
   console.log(one ? "One image, because Pave asked." : done ? "Pave's round has looked at everything today, so there is nothing to do." : `Everything of ours that runs, and every image that we may build on: ${ours.length}\n${names(ours)}\nWhat others made and we run, looked at for known flaws: ${rest.length}\n${names(rest)}`);
   appendFileSync(process.env["GITHUB_OUTPUT"]!, `needed=${!done}\neverything=${!one && !done}\nat=${new Date().toISOString()}\nnumbers=${JSON.stringify(one ? ["0"] : jobs(ours.length, rest.length))}\nlist=${JSON.stringify([...ours, ...rest])}\n`);
 }

@@ -26,7 +26,7 @@
     <mxCell id="out" value="WHAT COMES OUT" style="rounded=1;absoluteArcSize=1;arcSize=16;html=1;whiteSpace=wrap;container=1;collapsible=0;recursiveResize=0;fillColor=#F2EEFB;strokeColor=#B0A0DC;strokeWidth=2;align=left;verticalAlign=top;spacing=0;spacingLeft=16;spacingTop=7;spacingRight=10;fontFamily=Helvetica;fontSize=17;fontColor=#4B3785;fontStyle=1;" vertex="1" parent="1">
      <mxGeometry x="387" y="100" width="494" height="140" as="geometry" />
     </mxCell>
-    <UserObject label="&lt;b style=&quot;font-size:19px;color:#4B3785;font-family:Courier New&quot;&gt;security-scanning-results&lt;/b&gt;&lt;br&gt;private: every finding, and every no" link="https://github.com/pavedroads/security-scanning/blob/main/say/results.ts" id="results">
+    <UserObject label="&lt;b style=&quot;font-size:19px;color:#4B3785;font-family:Courier New&quot;&gt;security-scanning-results&lt;/b&gt;&lt;br&gt;private: every finding, and every no" link="https://github.com/pavedroads/security-scanning/blob/main/say/results.ts" id="security-scanning-results">
      <mxCell style="rounded=1;absoluteArcSize=1;arcSize=14;html=1;whiteSpace=wrap;fillColor=#F2EEFB;strokeColor=#B0A0DC;strokeWidth=2;align=left;verticalAlign=middle;spacing=10;spacingLeft=4;spacingRight=0;fontFamily=Helvetica;fontSize=17;fontColor=#594C80;fontStyle=0;" vertex="1" parent="out">
       <mxGeometry x="16" y="44" width="312" height="82" as="geometry" />
      </mxCell>
@@ -92,7 +92,7 @@
       <mxGeometry x="326" y="696" width="298" height="82" as="geometry" />
      </mxCell>
     </UserObject>
-    <UserObject label="&lt;b style=&quot;font-size:19px;color:#4B3785;font-family:Courier New&quot;&gt;security-guardrails&lt;/b&gt;&lt;br&gt;what Security allows and blocks" link="https://github.com/pavedroads/security-guardrails" id="guardrails">
+    <UserObject label="&lt;b style=&quot;font-size:19px;color:#4B3785;font-family:Courier New&quot;&gt;security-guardrails&lt;/b&gt;&lt;br&gt;what Security allows and blocks" link="https://github.com/pavedroads/security-guardrails" id="security-guardrails">
      <mxCell style="rounded=1;absoluteArcSize=1;arcSize=14;html=1;whiteSpace=wrap;fillColor=#F2EEFB;strokeColor=#B0A0DC;strokeWidth=2;align=left;verticalAlign=middle;spacing=10;spacingLeft=4;spacingRight=0;fontFamily=Helvetica;fontSize=17;fontColor=#594C80;fontStyle=0;" vertex="1" parent="1">
       <mxGeometry x="854" y="696" width="274" height="82" as="geometry" />
      </mxCell>
@@ -133,7 +133,7 @@
     <mxCell id="lock-1" value="" style="shape=label;rounded=1;absoluteArcSize=1;arcSize=38;fillColor=#FFFFFF;strokeColor=#6B52B0;strokeWidth=3;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM2QjUyQjAiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cmVjdCB3aWR0aD0iMTgiIGhlaWdodD0iMTEiIHg9IjMiIHk9IjExIiByeD0iMiIgcnk9IjIiIC8+IDxwYXRoIGQ9Ik03IDExVjdhNSA1IDAgMCAxIDEwIDB2NCIgLz48L3N2Zz4=;imageWidth=20;imageHeight=20;imageAlign=center;imageVerticalAlign=middle;spacing=0;" vertex="1" parent="1">
      <mxGeometry x="749" y="532" width="38" height="38" as="geometry" />
     </mxCell>
-    <mxCell id="say-to-guardrails" value="reads the rules" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=14;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=12;strokeColor=#5B6B80;strokeWidth=2.5;endArrow=block;endFill=1;endSize=6;startArrow=none;startFill=1;startSize=6;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=17;fontStyle=1;fontColor=#4A5868;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="say" target="guardrails">
+    <mxCell id="say-to-security-guardrails" value="reads the rules" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=14;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=12;strokeColor=#5B6B80;strokeWidth=2.5;endArrow=block;endFill=1;endSize=6;startArrow=none;startFill=1;startSize=6;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=17;fontStyle=1;fontColor=#4A5868;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="say" target="security-guardrails">
      <mxGeometry relative="1" as="geometry" x="0.32" y="0">
       <mxPoint x="0" y="0" as="offset" />
      </mxGeometry>
