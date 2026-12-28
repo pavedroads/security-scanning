@@ -79,7 +79,6 @@ Security owns our scanner. It opens files that other people made, all day, so it
 
 - A look for mistakes in our own code, and how many of its findings are wrong.
 - An exception that Pave names in its ask, with the file from Security. Our tests play it.
-- An image from before the new name of its repository, looked at after it. The twelve images of apps that ran on 25 December were found and proven with a list in which all six repositories have one, which is the minute before GitHub knows it. Six that were built under a new name were looked at that day, one of each app.
 - The two people who sign in the scanner's place.
 
 ## Open Questions
