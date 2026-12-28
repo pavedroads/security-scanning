@@ -92,6 +92,6 @@ gh attestation verify oci://ghcr.io/pavedroads/<repository>@sha256:... --repo pa
 
 [Why and what](openspec/changes/look-every-day/proposal.md), [how](openspec/changes/look-every-day/design.md), [what is done and what is not](openspec/changes/look-every-day/tasks.md). The spec was written first, and it is what we build against.
 
-A change goes in by pull request. A person brought out the first version by hand. Every later one is made by Pave, from `main`, after a yes.
+A change goes in by pull request. Until now a person has brought out every version by hand, from `main`. Pave is meant to do it, after a yes, and has not done it yet.
 
 This repository belongs to Security. It is one of several that make up [Paved Roads](https://github.com/pavedroads), a small and complete example of a developer platform. Licence: [MIT](LICENSE). The flaws come from [Grype](https://github.com/anchore/grype), the kinds of keys from [Trivy](https://github.com/aquasecurity/trivy), and the flaws in use from [CISA](https://www.cisa.gov/known-exploited-vulnerabilities-catalog).
