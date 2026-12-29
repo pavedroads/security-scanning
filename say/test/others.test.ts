@@ -4,7 +4,7 @@ import type { Asked } from "../../shared/asked.ts";
 import { LENGTH, makeKey, seal } from "../../shared/seal.ts";
 import { placeOf, readFinding } from "../findings.ts";
 import { answersIn } from "../say.ts";
-import { World, answer, digest, flaw, others } from "./play.ts";
+import { World, answer, digest, flaw, homes, others } from "./play.ts";
 
 const cilium = "quay.io/cilium/cilium", whole = { whole: true }, go = { package: "stdlib", version: "go1.27.4" };
 const labels = (one: { labels: { name: string }[] }): string => one.labels.map(label => label.name).sort().join();
@@ -104,4 +104,11 @@ test("one job hands over many answers, and one that is broken spoils no other", 
   assert.deepEqual([read(locked[0]!), read()], [[1, "broken", "broken"], ["broken", "broken", "broken"]], "what is missing was not looked at");
   const homes = new Map([["loyalty", { repository: "product-web-loyalty", unclear: "has two repositories" }]]), two = Object.assign([], { 5: { ...images[0]!, name: "loyalty" }, 6: images[1] }) as Asked[];
   assert.deepEqual(answersIn(Buffer.concat(locked), [5, 6], two, homes, open, "77", between).map(one => one.why), ["broken", null], "an app that is unclear in `company-org` stops only itself");
+});
+
+test("an answer about an image of ours counts only when it names the place where our registry keeps it", () => {
+  const { open, lock } = makeKey(), image = digest("a"), now = new Date(), between = { from: now.getTime() - 1000, to: now.getTime() + 1000 };
+  const why = (asked: Omit<Asked, "image">, under: string) => answersIn(seal(JSON.stringify(answer(asked.name, image, { under, looked: now.toISOString() })), lock, "77 0"), [0], [{ ...asked, image }], homes, open, "77", between)[0]!.why;
+  assert.deepEqual(["product-api-payments", "payments", "product-api-refunds"].map(under => why({ name: "payments" }, under)), [null, "broken", "broken"]);
+  assert.deepEqual([why({ name: "tomorrow", repository: "platform-clusters" }, "tomorrow"), why({ name: "tomorrow" }, "tomorrow")], [null, "broken"], "a program that nobody has added to our list is known by the tool.yaml that builds it");
 });

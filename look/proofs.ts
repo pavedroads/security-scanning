@@ -8,7 +8,7 @@ import { setTimeout as sleep } from "node:timers/promises";
 import type { Why } from "../shared/answer.ts";
 import type { Lists } from "../shared/lists.ts";
 import { BUILD_RECORD, COPY, NUMBER, ORGANISATION, isDigest } from "../shared/names.ts";
-import { type Signer, identityOf, signersOf } from "../shared/signers.ts";
+import { type Signer, identityOf, signerOf } from "../shared/signers.ts";
 import { manifestOf } from "./image.ts";
 
 /** One checked signature, as `gh attestation verify --format json` prints it. */
@@ -20,7 +20,7 @@ export type Proof = { why: Why; under: string | null; build: string | null; base
 export type Sources = {
   /** The statements of one type that GitHub keeps for this digest with this repository. An empty list is an answer. */
   statements(repository: string, digest: string, type: string): Promise<object[]>;
-  /** The number of this repository at GitHub, by its name of today or by one from before. Nothing when nobody has this name. */
+  /** The number of this repository at GitHub. Nothing when nobody has this name. */
   number(repository: string): Promise<string | undefined>;
   /** What the registry says the image is made of, byte for byte. The digest is its checksum. Nothing when no such image lies under this name. */
   image(under: string, digest: string): Promise<Buffer | undefined>;
@@ -82,21 +82,19 @@ export async function compare(image: Buffer, statements: object[], args: string[
 export const REAL: Sources = { statements: statementsAt, number: numberAt, image: (under, digest) => manifestOf(`${ORGANISATION}/${under}`, digest), compare };
 
 export async function checkProofs(name: string, image: string, lists: Lists, from: Sources = REAL, repository?: string): Promise<Proof> {
-  const no = (why: Why): Proof => ({ why, under: null, build: null, base: null }), signers = signersOf(name, lists.homes, repository), proof = no(null);
-  if (signers.length === 0 || !isDigest(image)) return no("name");
+  const no = (why: Why): Proof => ({ why, under: null, build: null, base: null }), signer = signerOf(name, lists.homes, repository);
+  if (!signer || !isDigest(image)) return no("name");
+  const proof: Proof = { ...no(null), under: signer.under };
   let about: Buffer | undefined, number: string | undefined;
-  for (const type of signers[0]!.types) {
+  for (const type of signer.types) {
     const missing: Why = type === COPY ? "copy" : type === BUILD_RECORD ? "build-record" : "parts-list";
-    // For GitHub all names of a repository are one. But between the line in `company-org` and the new name at GitHub lies a minute, and then only the old one gives an answer.
-    const statements = (await Promise.all(signers.map(signer => from.statements(signer.repository, image, type)))).flat();
+    const statements = await from.statements(signer.repository, image, type);
     if (statements.length === 0) return no(missing);
-    for (const { under } of signers) if (!about) { about = await from.image(under, image); proof.under = under; }
+    about ??= await from.image(signer.under, image);
     if (!about) throw new Error("our registry has no such image");
-    for (const { repository } of signers) number ??= await from.number(repository);
+    number ??= await from.number(signer.repository);
     if (!number) throw new Error("GitHub has no such repository");
-    // A build that runs while the name changes pushes the image under the old one and signs with the new one. So each statement may say one of the two, wherever the image lies.
-    let says: Partial<Proof> | undefined;
-    for (const signer of signers) says ??= await whatFits(type, signer, number, name, image, about, statements, lists, from);
+    const says = await whatFits(type, signer, number, name, image, about, statements, lists, from);
     if (!says) return no(missing);
     Object.assign(proof, says);
   }

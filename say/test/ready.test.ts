@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { nothing } from "../../shared/answer.ts";
-import { older } from "../../shared/test/older.ts";
 import { SAID, readSaid } from "../results.ts";
 import { BASE, World, answer, digest, flaw, key, lists } from "./play.ts";
 
@@ -176,8 +175,8 @@ test("the daily round takes back the ready of an image that has left everything 
 });
 
 test("Where the image lies", async () => {
-  const world = new World(), names = ["product-api-payments", ...older("product-api-payments")];
-  await world.say(names.map((under, n) => answer("payments", digest(`${n + 1}`), { under })));
-  assert.deepEqual([...world.signatures.values()].map(one => (one as unknown as { name: string }).name), names.map(name => `ghcr.io/pavedroads/${name}`));
-  assert.deepEqual(Object.keys(readSaid(world.github.issues.find(issue => issue.title === SAID)!.body)), ["payments@111111111111", "payments@222222222222", "payments@333333333333"], "in our book an app has its own name");
+  const world = new World();
+  await world.say([answer("payments", image)]);
+  assert.deepEqual([...world.signatures.values()].map(one => (one as unknown as { name: string }).name), ["ghcr.io/pavedroads/product-api-payments"]);
+  assert.deepEqual(Object.keys(readSaid(world.github.issues.find(issue => issue.title === SAID)!.body)), ["payments@aaaaaaaaaaaa"], "in our book an app has its own name");
 });

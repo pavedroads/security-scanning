@@ -3,9 +3,8 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { type TestContext, test } from "node:test";
 import { asked, numbersOf, oneImage } from "../../shared/asked.ts";
-import { signersOf } from "../../shared/signers.ts";
+import { signerOf } from "../../shared/signers.ts";
 import { folder } from "../../shared/test/folder.ts";
-import { older } from "../../shared/test/older.ts";
 import { everything, jobs, others } from "../plan.ts";
 
 const digest = (letter: string): string => `sha256:${letter.repeat(64)}`;
@@ -50,7 +49,7 @@ test("every program of ours in the clusters is on the list, and so is what other
     "platform-images/nats.yaml": `kind: Image\nname: nats\nimage: docker.io/library/nats:2@${digest("f")}\n`,
   }), list = everything(here);
   assert.deepEqual(list.map(one => `${one.name} ${one.image[7]}`), ["agents 8", "images/nats f", "look c", "people a", "portal d", "tomorrow e"]);
-  assert.equal(signersOf("tomorrow", new Map(), list.at(-1)!.repository)[0]!.repository, "platform-clusters", "a program that nobody has added to our list is known by the tool.yaml that builds it");
+  assert.equal(signerOf("tomorrow", new Map(), list.at(-1)!.repository)!.repository, "platform-clusters", "a program that nobody has added to our list is known by the tool.yaml that builds it");
   assert.deepEqual(others(here.platformClusters, list), [
     { name: "quay.io/keycloak/keycloak:26", image: digest("b"), files: ["sign-in/20-keycloak.yaml"] },
     { name: "registry.k8s.io/kubectl:v1", image: digest("1"), files: ["stores/images.list"] },
@@ -99,5 +98,5 @@ test("an app has its own name on the list, also when a file or somebody who asks
     "platform-clusters/programs/one.yaml": `image: ghcr.io/pavedroads/product-api-payments:v1.0.0@${digest("a")}\nimage: store.pavedroads.internal/pavedroads/payments@${digest("a")}\nimage: ghcr.io/pavedroads/product-api-payments@${digest("b")}\nimage: ghcr.io/pavedroads/product-api-pave@${digest("c")}\n`,
   }));
   assert.deepEqual(list.map(one => `${one.name} ${one.image[7]}`), ["payments a", "payments b", "product-api-pave c"], "each image once, and a name that no app can have stays as it is");
-  for (const app of ["product-api-payments", ...older("product-api-payments")]) assert.deepEqual(oneImage({ app, image: digest("a") }), { name: "payments", image: digest("a") });
+  for (const app of ["product-api-payments", "payments"]) assert.deepEqual(oneImage({ app, image: digest("a") }), { name: "payments", image: digest("a") });
 });

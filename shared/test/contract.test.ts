@@ -11,9 +11,8 @@ import { readHomes } from "../apps.ts";
 import { HANDBOOK, handbookIn } from "../handbook.ts";
 import { readLists } from "../lists.ts";
 import { folder } from "./folder.ts";
-import { older } from "./older.ts";
 import { BUILD_RECORD, COPY, PARTS_LIST, READY } from "../names.ts";
-import { PROGRAMS, signersOf } from "../signers.ts";
+import { PROGRAMS, signerOf } from "../signers.ts";
 
 const image = digest("a");
 
@@ -33,12 +32,12 @@ test("the names of the statements are those of the contract", () => {
   assert.equal(READY, statements.ready);
   assert.equal(COPY, statements.copy);
   assert.deepEqual([BUILD_RECORD, PARTS_LIST].filter(type => !(Object.values(statements) as string[]).includes(type)), []);
-  const ours = [...tools, ...plain, ...ourThings, ...programs], homes = readHomes([...ours, older("product-api-payments")[1], "product-api-ledger"].map(name => `${name}: platform`).join("\n"));
+  const ours = [...tools, ...plain, ...ourThings, ...programs], homes = readHomes([...ours, "product-api-payments", "product-api-ledger"].map(name => `${name}: platform`).join("\n"));
   assert.deepEqual([...homes.keys()], ["payments", "ledger"], "neither a tool nor a program of ours is an app");
-  for (const name of ours) assert.notEqual(signersOf(name, homes)[0]?.kind, "app", `${name} is no app`);
+  for (const name of ours) assert.notEqual(signerOf(name, homes)?.kind, "app", `${name} is no app`);
   assert.deepEqual(Object.keys(PROGRAMS).filter(name => !(ours as string[]).includes(name)), [], "the contract keeps the name of each program free");
   assert.deepEqual(Object.values(PROGRAMS).filter(repository => !(tools as readonly string[]).includes(repository)), [], "and a tool of ours builds each of them");
-  assert.deepEqual(programs.filter(name => !signersOf(name, new Map()).length), [], "and the other way round: for each program of the contract we know who signs it, also when Pave asks for one image by its name alone");
+  assert.deepEqual(programs.filter(name => !signerOf(name, new Map())), [], "and the other way round: for each program of the contract we know who signs it, also when Pave asks for one image by its name alone");
 });
 
 test("a finding leads to the page of the handbook that opens today, and nobody has to think of the scanner when it moves", async t => {
@@ -77,11 +76,8 @@ test("our readers read the lists of the example company", t => {
 
 test("the names of the repositories are read as the contract writes them", () => {
   for (const [type, app] of [["api", "payments"], ["web", "merchant-app"], ["custom", "practice-letters"]] as const) {
-    const repository = appRepository(type, app);
-    for (const line of [`${repository}: checkout`, `${repository}: {team: checkout, was: ${older(repository)[0]}}`]) {
-      assert.deepEqual(readHomes(line).get(app), { repository });
-      assert.deepEqual(signersOf(app, readHomes(line)).map(one => one.under), [repository, ...older(repository)]);
-    }
+    const repository = appRepository(type, app), homes = readHomes(`${repository}: checkout`);
+    assert.deepEqual([homes.get(app), signerOf(app, homes)?.under], [{ repository }, repository]);
   }
 });
 

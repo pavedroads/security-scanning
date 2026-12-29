@@ -30,8 +30,8 @@
   - `look/alone.ts` is there and was tried from a desktop. Open: the run of `platform-images` that uses it.
 - [ ] 2.10 Look at what others made. See one entry for each image that has a flaw with a mend, none for the others, and that an image that nobody can read is told. Read five entries against what their makers say. Count that the clusters run nothing that is not on the list.
   - Seen on a desktop, with the programs of `main` and everything that the jobs hand to each other: each of the 56 images was looked at, or told as not looked at. The versions in some of the entries were held against the lists of their makers, and they are right. Whatever ran in the clusters on 25 December was on the list. At GitHub the look at one image, as Pave asks for it, was seen with the same programs, and a whole round with these images on 26 December. Open: five entries of that round, read against what their makers say.
-- [ ] 2.11 Look at an image of an app whose repository has another name than the app. The test offers one from before the new name, one from after it, one in the minute between, one whose build ran while the name changed, and those of other repositories. See that only the first four are opened. Then look at a real one from before and from after.
-  - Seen: the test. The twelve images of apps that ran on 25 December were found and proven with a list in which all repositories have their new names. Six images that were really built under a new name, one of each app, were looked at on GitHub, and nothing held them up. Open: a real one from before the new name, looked at after it. The daily round does that.
+- [ ] 2.11 Look at an image of an app under the name of its repository. The test offers one that was built there, one that lies under another name, and those of other repositories. See that only the first one is opened. Then look at a real one of each app.
+  - Seen: the test. Six images, one of each app, were looked at on GitHub, and nothing held them up. Open: a daily round that finds every image of an app there.
 - [ ] 2.12 Look for personal e-mail addresses and private network addresses too, in images and in all our repositories. The test puts one of each into an image and into an old commit. See that both are found, and that no run shows them.
   - Not begun. Keys and passwords are looked for since the first day.
 - [x] 2.13 Draw the way of one look, and show it at the top of the README. The check of `platform-workflows` compares it with the jobs of `look.yml`. Seen on 26 December, by hand: it found nothing wrong, and with one more job it named that job.
@@ -62,8 +62,8 @@
   - Seen in tests. Open: a real key of a test service.
 - [ ] 4.7 Write the pages "You have a finding" and "A key got out". See that somebody from a team can follow each one without help.
   - Open: "A key got out" is in the handbook. Nobody from a team has followed it yet.
-- [ ] 4.8 Keep the book through a new name. The test finds a key in a repository, gives the repository a new name, and finds the key again: one finding, with its label, and one line. See the same after a real repository got its new name.
-  - Seen: the test, and three rounds on a desktop with a copy of the real book, in which all six repositories of apps got new names: no issue more, none closed or opened, and one line for each repository. Open: a real new name.
+- [ ] 4.8 Keep the book from round to round. The test finds a key in a repository, and finds it again: one finding, with its label, and one line. A key in a second repository of the same app is a finding of its own. See the same after two real rounds.
+  - Seen: the test. Open: two real rounds, read side by side.
 
 ## 5. All of it together
 

@@ -21,7 +21,7 @@ It is for Security, who own it, and for every team that puts something live: wit
 
 Pave starts [`look.yml`](.github/workflows/look.yml) with `{app, image}`. Everybody can read the run, so it looks the same whatever comes out: same steps, same lines, same length of time. The short answer is locked with a key that `say` makes for this one run. The run does not say about which image Pave asked.
 
-`app` is the app by its own name, such as `payments`. Its repository is called otherwise. `repositories.yaml` of [`company-org`](https://github.com/pavedroads/company-org) says so, and nothing else does: `product-api-payments: checkout`. GitHub keeps an image under the name that the repository had when it was built. So the scanner looks for it under the name of today first, and then under each name that this repository had before (`namesOf` in [`company-specs`](https://github.com/pavedroads/company-specs)). It counts only when it was built in this repository: under one of its own names, and with its number at GitHub.
+`app` is the app by its own name, such as `payments`. Its repository is called otherwise. `repositories.yaml` of [`company-org`](https://github.com/pavedroads/company-org) says so, and nothing else does: `product-api-payments: checkout`. GitHub keeps the images of an app under the name of its repository, so the scanner looks there and nowhere else. An image counts only when it was built in this repository: with its name, and with its number at GitHub.
 
 Every day at 05:00 Pave starts it with nothing, and then the scanner looks at everything that runs, at every image that we may build on, and for keys in all our repositories with their whole history. That round signs nothing. It takes a "ready" back when something stands against it now, or when its image has left everything that runs, and it closes the findings that nothing has any more. At 06:37 GitHub's own clock should start a round too, for the day on which Pave is down. It stops at once when one of today has ended well. GitHub may start it hours late: the first one came on 25 December 2026 at 14:13.
 
@@ -76,7 +76,7 @@ gh attestation verify oci://ghcr.io/pavedroads/<repository>@sha256:... --repo pa
   --predicate-type https://pavedroads.dev/evidence/ready/v1 --format json
 ```
 
-`<repository>` is the place where the image lies: what the repository of the app was called when it was built. Then compare `until` with the clock yourself. Ask with a sign-in: a "ready" that was taken back is gone at once for whoever signs in, and up to a minute later for everybody else.
+`<repository>` is the place where the image lies. For an app that is the name of its repository. Then compare `until` with the clock yourself. Ask with a sign-in: a "ready" that was taken back is gone at once for whoever signs in, and up to a minute later for everybody else.
 
 **A no** is an open issue in `security-scanning-results`, written by our App `security-scanning`, with the label `holds` and the full digest of the image in its text. Know who wrote an issue there by the number of the account, and never by its name: `isRobot(issue.user, 'security-scanning')`, from [`company-specs`](https://github.com/pavedroads/company-specs#a-robot-goes-by-its-number). An image that has a flaw and may go live all the same is named there without its full digest. Each image has its own fix and its own last day there (`images`), because Debian and Alpine mend the same flaw on different days. `fix` and `lastDay` at the top are those of the image whose day comes first.
 
@@ -86,7 +86,7 @@ gh attestation verify oci://ghcr.io/pavedroads/<repository>@sha256:... --repo pa
 
 **The address of our handbook** in each finding is read anew at every look: the word `handbook` in `words.js` of [`company-specs`](https://github.com/pavedroads/company-specs).
 
-**Both answers**, and "not looked", stand in the issue "What the scanner said last" (label `answers`). Its last lines are JSON: `{"refunds@9f2c61d4e07b": {"image", "answer": "ready" | "holds" | "not-looked", "why", "looked", "until", "ready"}}`. An app stands there by its own name. Each of our repositories has a line too, by the name that it has at GitHub today, such as `code/security-scanning`, and so has each image that others made: "looked" or "not-looked". When a repository gets a new name, its line and its findings go on under it.
+**Both answers**, and "not looked", stand in the issue "What the scanner said last" (label `answers`). Its last lines are JSON: `{"refunds@9f2c61d4e07b": {"image", "answer": "ready" | "holds" | "not-looked", "why", "looked", "until", "ready"}}`. An app stands there by its own name. Each of our repositories has a line too, such as `code/security-scanning`, and so has each image that others made: "looked" or "not-looked". When one of our own repositories gets a new name, Security [writes it into its findings by hand](https://github.com/pavedroads/company-org/blob/main/docs/a-repository-gets-a-new-name.md).
 
 ## Where the rest is written
 
