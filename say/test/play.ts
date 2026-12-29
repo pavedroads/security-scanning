@@ -3,7 +3,6 @@ import { type Answer, type CodeAnswer, type Flaw, type Key, nothing } from "../.
 import type { Homes } from "../../shared/apps.ts";
 import { HANDBOOK } from "../../shared/handbook.ts";
 import type { Lists } from "../../shared/lists.ts";
-import { older } from "../../shared/test/older.ts";
 import { type Said, Results } from "../results.ts";
 import { sayAll } from "../say.ts";
 import { StandIn } from "./stand-in-github.ts";
@@ -12,17 +11,15 @@ export const digest = (letter: string): string => `sha256:${letter.repeat(64)}`;
 export const BASE = digest("f");
 /** The five apps, each by its own name. */
 const APPS = ["ledger", "merchant-app", "payments", "payouts", "refunds"];
-/** Where the code of each app lies, by the name of today. */
+/** Where the code of each app lies. */
 export const homes: Homes = new Map(APPS.map(app => [app, { repository: `product-${app === "merchant-app" ? "web" : "api"}-${app}` }]));
-/** The same with the first name of each repository. Only for the tests in which a repository gets its name of today. */
-export const firstHomes: Homes = new Map([...homes].map(([app, { repository }]) => [app, { repository: older(repository)[1] }]));
 export const lists = (change: Partial<Lists> = {}): Lists => ({
   versions: { app: ["v1.0.0"], tool: ["v1.0.0"] }, blocked: [], rules: { "SEC-01": 1, "SEC-04": 1, "SEC-10": 1 }, days: { serious: 14, attacked: 0 }, exceptions: [],
   cards: new Map([["node-26", { name: "node-26", use: "base", ends: "2027-09" }], ["java-25", { name: "java-25", use: "base", ends: "2027-09" }]]), homes, ...change,
 });
 export const flaw = (change: Partial<Flaw> = {}): Flaw => ({ id: "CVE-2026-1234", package: "openssl", version: "3.5.1", in: "base", serious: true, attacked: false, fix: "3.5.2", since: "2026-12-20", ...change });
 export const answer = (name: string, image: string, change: Partial<Answer> = {}): Answer =>
-  ({ ...nothing({ name, image }, "looked", null), looked: "2026-12-25T06:00:00.000Z", under: name, build: "v1.0.0", base: { name: "node-26", digest: BASE }, ...change });
+  ({ ...nothing({ name, image }, "looked", null), looked: "2026-12-25T06:00:00.000Z", under: homes.get(name)?.repository ?? name, build: "v1.0.0", base: { name: "node-26", digest: BASE }, ...change });
 
 /** An answer about an image that others made: no build record, no base, no keys. */
 export const others = (name: string, image: string, flaws: Flaw[] = [], change: Partial<Answer> = {}): Answer => ({ ...nothing({ name, image }, "looked", null), flaws, ...change });
@@ -46,7 +43,7 @@ export class World {
 
   async say(answers: Answer[], day = "2026-12-25", more: { files?: Record<string, string[]>; whole?: boolean; code?: CodeAnswer | "missing"; exception?: { record: string; finding: number } } = {}): Promise<Said[]> {
     return sayAll(answers.map(one => ({ ...one, looked: `${day}T06:00:00.000Z` })), {
-      lists: this.lists, now: new Date(`${day}T06:05:00Z`), ...more, code: more.code === "missing" ? undefined : { ...more.code ?? code(), looked: `${day}T06:00:00.000Z` }, whole: more.whole ? { at: `${day}T05:00:00.000Z` } : undefined, results: Object.assign(new Results(this.github.call, undefined, 1), { handbook: this.handbook, homes: this.lists.homes }),
+      lists: this.lists, now: new Date(`${day}T06:05:00Z`), ...more, code: more.code === "missing" ? undefined : { ...more.code ?? code(), looked: `${day}T06:00:00.000Z` }, whole: more.whole ? { at: `${day}T05:00:00.000Z` } : undefined, results: Object.assign(new Results(this.github.call, undefined, 1), { handbook: this.handbook }),
       signer: {
         sign: async statement => { if (this.down) throw new Error("the signing service answers 503"); this.signatures.set(this.next, statement); return this.next++; },
         takeBack: async number => { if (this.stuck) throw new Error("GitHub does not take it back"); this.signatures.delete(number); this.taken.push(number); },

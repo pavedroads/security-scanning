@@ -5,14 +5,14 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { type Answer, type CodeAnswer, nothing, readAnswer, readCodeAnswer } from "../shared/answer.ts";
-import { type Homes, calledNow } from "../shared/apps.ts";
+import type { Homes } from "../shared/apps.ts";
 import { type Asked, type Payload, numbersOf, oneImage, readEvent } from "../shared/asked.ts";
 import { handbookIn } from "../shared/handbook.ts";
 import { type Lists, readLists } from "../shared/lists.ts";
 import { READY, REGISTRY, isOthers } from "../shared/names.ts";
 import { evenOut, handedOver } from "../shared/run.ts";
 import { LENGTH, makeKey, unseal } from "../shared/seal.ts";
-import { signersOf } from "../shared/signers.ts";
+import { signerOf } from "../shared/signers.ts";
 import { type Finding, type Issue, codeOf, merge, mergeCode, mergeUnseen, placeOf } from "./findings.ts";
 import { appToken, caller } from "./github.ts";
 import { dayOf, judge, keyName } from "./judge.ts";
@@ -65,7 +65,7 @@ export async function sayAll(answers: Answer[], round: Round): Promise<Said[]> {
       all.push(said);
     }
     if (whole) {
-      const found = round.code ?? nobodyLooked(book, now), there = found.repositories.map(one => one.name), code = { ...found, repositories: found.repositories.map(one => ({ ...one, name: calledNow(lists.homes, one.name, there) })) };
+      const code = round.code ?? nobodyLooked(book, now);
       for (const { name, keys } of code.repositories) for (const key of keys) rename(book, `key ${codeOf(name)} ${key.kind} ${key.at.replace(/:\d+$/, "")}`, keyName(codeOf(name), key));
       for (const [key, finding] of [...mergeCode(known(), code, today), ...mergeUnseen(known(), answers.filter(one => isOthers(one.name)), today)]) remember(book, key, finding);
       for (const { name, part, looked, more } of code.repositories) {
@@ -134,7 +134,7 @@ function tie(book: Book, { exception, lists, now }: Round): void {
 export function answersIn(handed: Buffer | undefined, numbers: number[], images: Asked[], homes: Homes, open: string, run: string, between: { from: number; to: number }): Answer[] {
   return numbers.map((number, n) => {
     const { name, image, repository } = images[number]!, who = { name, image };
-    try { return readAnswer(unseal(handed!.subarray(n * LENGTH, (n + 1) * LENGTH), open, `${run} ${number}`), { ...who, under: signersOf(name, homes, repository).map(one => one.under) }, between); } catch { return nothing(who, "not-looked", "broken"); }
+    try { return readAnswer(unseal(handed!.subarray(n * LENGTH, (n + 1) * LENGTH), open, `${run} ${number}`), { ...who, under: signerOf(name, homes, repository)?.under }, between); } catch { return nothing(who, "not-looked", "broken"); }
   });
 }
 
@@ -161,7 +161,7 @@ if (import.meta.main && process.argv[2] === "key") {
   if (token) try {
     const app = caller(token), files = Object.fromEntries(images.map(each => [placeOf(each.name, each.image), each.files ?? []]));
     await sayAll(answers, {
-      lists, results: Object.assign(new Results(app), { handbook: handbookIn("company-specs"), homes: lists.homes }), now: new Date(), ...(one ? {} : { whole: { at: began } }), files, code, exception: payload.exception,
+      lists, results: Object.assign(new Results(app), { handbook: handbookIn("company-specs") }), now: new Date(), ...(one ? {} : { whole: { at: began } }), files, code, exception: payload.exception,
       signer: { sign: async statement => publish(api, await signStatement(statement)), takeBack: number => takeBack(app, number), there: digest => readyAt(app, digest) },
     });
   } catch { written = false; } // what went wrong is not said here: "a signature could not be taken back" would tell a stranger that there was a no

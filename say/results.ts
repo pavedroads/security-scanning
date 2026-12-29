@@ -2,7 +2,6 @@
 import { randomUUID } from "node:crypto";
 import { setTimeout as sleep } from "node:timers/promises";
 import { isRobot } from "@pavedroads/company-specs/words";
-import { type Homes, calledNow } from "../shared/apps.ts";
 import { HANDBOOK } from "../shared/handbook.ts";
 import { RESULTS } from "../shared/names.ts";
 import { type Finding, type Issue, bodyOf, isOver, labelsOf, readFinding, titleOf } from "./findings.ts";
@@ -14,7 +13,6 @@ export type Book = { findings: Map<string, { issue?: Issue; finding: Finding }>;
 
 const START = "<!-- for programs -->\n```json\n", END = "\n```\n", BUSY = "busy", LONGEST = 10 * 60_000;
 const WORDS = { ready: "ready", holds: "**not ready**: see the findings", "not-looked": "**not looked**", looked: "looked" };
-const CODE = /^(key )?code\/([\w.-]+)/; // a repository in our book: its line, and a key in it
 const ROOM = 65_000; // GitHub takes 65,536 letters in one issue
 
 export class Results {
@@ -25,8 +23,6 @@ export class Results {
   readonly run: string;
   /** Where the pages of the handbook open today. */
   handbook = HANDBOOK;
-  /** What the repositories of the apps are called now. */
-  homes: Homes = new Map();
   /** Since when we have the pen, or when we said last that we still need it. */
   held = 0;
   constructor(call: Call, at = RESULTS, wait = 3_000, run = process.env["GITHUB_RUN_ID"] ?? randomUUID()) { this.call = call; this.at = `/repos/${at}`; this.wait = wait; this.run = run; }
@@ -67,9 +63,6 @@ export class Results {
     try { return await work(); } finally { if ((await this.pen())?.run === this.run) await this.ask("DELETE", `/labels/${BUSY}`, undefined, [204, 404]); }
   }
 
-  /** A line about a repository and a key in it, code/product-api-payments and "key code/product-api-payments …", under the name that it has now. So a new name starts nothing anew. `there`: the repositories that have a line. */
-  now = (text: string, there: string[]): string => text.replace(CODE, (_, key: string = "", repository: string) => `${key}code/${calledNow(this.homes, repository, there)}`);
-
   /** All that the scanner wrote, and nothing that anybody else wrote. */
   async read(): Promise<Book> {
     const rows = new Map<number, any>();
@@ -88,18 +81,16 @@ export class Results {
     }
     const issues: Issue[] = [...rows.values()].sort((a, b) => a.number - b.number).filter(one => isRobot(one.user, "security-scanning") && !one.pull_request)
       .map(one => ({ number: one.number, open: one.state === "open", title: one.title, body: one.body ?? "", labels: one.labels.map((label: any) => label.name).sort() }));
-    const book: Book = { findings: new Map(), said: {}, saidIn: undefined }, isSaid = (issue: Issue): boolean => issue.labels.includes("answers") || issue.title === SAID;
-    const there = issues.filter(issue => issue.open && isSaid(issue)).flatMap(issue => Object.keys(readSaid(issue.body))).flatMap(place => place.match(CODE)?.[2] ?? []);
+    const book: Book = { findings: new Map(), said: {}, saidIn: undefined };
     for (const issue of issues) {
       const twice = (): Promise<unknown> | false => issue.open && this.ask("PATCH", `/issues/${issue.number}`, { state: "closed", state_reason: "not_planned", labels: [] }); // the first one stays
-      if (isSaid(issue)) {
-        for (const [place, one] of Object.entries(readSaid(issue.body)).map(([place, one]) => [this.now(place, there), one] as const)) if (issue.open && !(book.said[place] && book.said[place].looked >= one.looked)) book.said[place] = one;
+      if (issue.labels.includes("answers") || issue.title === SAID) {
+        for (const [place, one] of Object.entries(readSaid(issue.body))) if (issue.open && !(book.said[place] && book.said[place].looked >= one.looked)) book.said[place] = one;
         if (book.saidIn) await twice(); else book.saidIn = issue;
         continue;
       }
       const finding = readFinding(issue.body);
       if (!finding) continue;
-      finding.key = this.now(finding.key, there);
       if (book.findings.has(finding.key)) await twice(); else book.findings.set(finding.key, { issue, finding });
     }
     return book;

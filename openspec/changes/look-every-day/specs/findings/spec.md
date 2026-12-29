@@ -12,16 +12,15 @@ However many apps have a flaw, the scanner SHALL keep one finding for it. It nam
 - **WHEN** the scanner finds a serious flaw in Debian at 06:00, under both our bases
 - **THEN** there is one finding, and it names both bases and all five apps
 
-### Requirement: A new name starts nothing anew
-When a repository gets a new name, all that the scanner has written down about it SHALL count for the new name: the line that says whether somebody looked for keys there, and each finding, with its label. Nothing SHALL be told a second time.
+### Requirement: A key stands with its repository
+A key in our code SHALL be one finding, and it names the repository in which the key lies. Found again, it SHALL stay the same finding, with its label. Each repository SHALL have one line that says whether somebody looked for keys there.
 
-#### Scenario: A key that was found under the old name
-- **GIVEN** the scanner found a key in the history of `payments`, and Security has seen that the old one is refused
-- **WHEN** the repository is called `product-api-payments`, and the next round finds the same key there
+#### Scenario: The same key in the next round
+- **GIVEN** the scanner found a key in the history of `product-api-payments`, and Security has seen that the old one is refused
+- **WHEN** the next round finds the same key there
 - **THEN** it is the same finding, and it stays closed
 
 #### Scenario: A second repository of the same app
-- **GIVEN** the repository of `payments` is called `product-api-payments` now
 - **WHEN** somebody makes a new repository `payments`, or one called `product-web-payments`, and a key lies there
 - **THEN** it is a finding of its own, and it names the repository in which the key lies
 

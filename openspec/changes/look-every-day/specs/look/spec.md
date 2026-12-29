@@ -13,32 +13,22 @@ Before the scanner opens an image that should run, it SHALL check that its proof
 - **THEN** the scanner opens nothing, because nobody can prove where it comes from
 
 ### Requirement: An image of an app lies under the name of its repository
-An app has one name for good, such as `payments`, and its repository at GitHub is called `product-api-payments`. GitHub keeps each image under the name that the repository had when it was built. So the scanner SHALL look for an image of an app under the name that `company-org` gives its repository today, and then under each name that this repository had before. In everything that the scanner says, an app has its own name.
+An app has one name for good, such as `payments`. Its repository at GitHub is called `product-api-payments`, and there GitHub keeps its images. The scanner SHALL look for an image of an app under the name that `company-org` gives its repository, and under no other. In everything that the scanner says, an app has its own name.
 
-#### Scenario: Built before the new name
-- **GIVEN** the repository of `payments` got its new name yesterday
-- **WHEN** Pave asks about an image from last week, and about one from today
-- **THEN** the scanner finds the first one under the old name and the second one under the new name, and opens both
-
-#### Scenario: The minute before the new name
-- **WHEN** `company-org` says the new name already, and GitHub does not know it yet
-- **THEN** the scanner finds the image and its proofs under the old name, and Security hears of nothing
+#### Scenario: Pave asks about payments
+- **WHEN** Pave asks about an image of `payments`
+- **THEN** the scanner opens it at `ghcr.io/pavedroads/product-api-payments`, and writes down what it found under `payments`
 
 ### Requirement: Only the repository of the app counts
-Each proof of an image SHALL say that it was built in the repository of its app: under one of the names that this repository has or had, and with the number that GitHub gives this repository. No other name and no other number SHALL count.
-
-#### Scenario: A build that runs while the name changes
-- **WHEN** the image went out under the old name, and was signed a minute later under the new one
-- **THEN** the scanner opens it, because both are names of one repository
+Each proof of an image SHALL say that it was built in the repository of its app, with the name of this repository and with the number that GitHub gives it. No other name and no other number SHALL count.
 
 #### Scenario: Built in the repository of another app
 - **WHEN** an image lies under the name of `payments`, and its proofs name the repository of `refunds`
 - **THEN** the scanner opens nothing, because nobody can prove where it comes from
 
-#### Scenario: Somebody takes the old name
-- **GIVEN** the repository of `payments` had another name before
-- **WHEN** somebody makes a new repository with that name, and builds an image there
-- **THEN** the scanner opens nothing, because this repository has another number
+#### Scenario: Somebody takes the name
+- **WHEN** an image was built in another repository that was called `product-api-payments` for an hour
+- **THEN** the scanner opens nothing, because that repository has another number
 
 #### Scenario: Two repositories for one app
 - **WHEN** two changes of `company-org` meet, and `loyalty` stands there as `product-api-loyalty` and as `product-web-loyalty`
